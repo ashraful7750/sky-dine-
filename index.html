@@ -1,1437 +1,1477 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sky Dine Sylhet - Fine Dining Experience</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+<title>Sky Dine Admin Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
 <style>
   :root {
     --gold: #C8960C;
     --gold-light: #E8B84B;
-    --dark: #0D0D0D;
-    --dark2: #1A1A1A;
-    --dark3: #252525;
-    --cream: #F5F0E8;
-    --cream2: #EDE8DC;
-    --white: #FFFFFF;
-    --text-muted: #888;
-    --font-display: 'Playfair Display', serif;
-    --font-body: 'Raleway', sans-serif;
+    --gold-dim: rgba(200,150,12,0.15);
+    --dark: #0F0F0F;
+    --dark2: #161616;
+    --dark3: #1E1E1E;
+    --dark4: #252525;
+    --border: rgba(255,255,255,0.07);
+    --text: #E8E8E8;
+    --muted: #666;
+    --muted2: #888;
+    --success: #22C55E;
+    --warning: #F59E0B;
+    --danger: #EF4444;
+    --info: #3B82F6;
+    --font: 'Inter', sans-serif;
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: var(--font); background: var(--dark); color: var(--text); min-height: 100vh; }
 
-  html { scroll-behavior: smooth; }
-
-  body {
-    font-family: var(--font-body);
-    background: var(--dark);
-    color: var(--cream);
-    overflow-x: hidden;
+  /* LOGIN */
+  .login-screen {
+    position: fixed; inset: 0; background: var(--dark);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 9999;
   }
 
-  /* NAVBAR */
-  nav {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 1000;
-    padding: 1.2rem 5%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: rgba(13,13,13,0.95);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid rgba(200,150,12,0.2);
-    transition: all 0.3s;
+  .login-box {
+    background: var(--dark2);
+    border: 1px solid var(--border);
+    border-top: 2px solid var(--gold);
+    padding: 3rem;
+    width: 100%;
+    max-width: 400px;
+    border-radius: 8px;
   }
 
-  .logo {
-    font-family: var(--font-display);
+  .login-logo {
+    font-family: 'Playfair Display', serif;
     font-size: 1.8rem;
     color: var(--gold);
-    letter-spacing: 2px;
-    text-decoration: none;
-  }
-
-  .logo span { color: var(--cream); }
-
-  .nav-links {
-    display: flex;
-    gap: 2.5rem;
-    list-style: none;
-  }
-
-  .nav-links a {
-    color: var(--cream);
-    text-decoration: none;
-    font-size: 0.85rem;
-    font-weight: 500;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    transition: color 0.3s;
-  }
-
-  .nav-links a:hover { color: var(--gold); }
-
-  .nav-btn {
-    background: var(--gold);
-    color: var(--dark) !important;
-    padding: 0.5rem 1.5rem;
-    border-radius: 2px;
-    font-weight: 600 !important;
-  }
-
-  .nav-btn:hover { background: var(--gold-light); color: var(--dark) !important; }
-
-  .hamburger {
-    display: none;
-    flex-direction: column;
-    gap: 5px;
-    cursor: pointer;
-    background: none;
-    border: none;
-  }
-
-  .hamburger span {
-    display: block;
-    width: 25px;
-    height: 2px;
-    background: var(--cream);
-    transition: 0.3s;
-  }
-
-  /* HERO */
-  .hero {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    overflow: hidden;
-    background: linear-gradient(135deg, #0D0D0D 0%, #1a1205 50%, #0D0D0D 100%);
-  }
-
-  .hero-bg {
-    position: absolute;
-    inset: 0;
-    background:
-      radial-gradient(ellipse at 20% 50%, rgba(200,150,12,0.08) 0%, transparent 60%),
-      radial-gradient(ellipse at 80% 20%, rgba(200,150,12,0.05) 0%, transparent 50%);
-  }
-
-  .hero-pattern {
-    position: absolute;
-    inset: 0;
-    opacity: 0.03;
-    background-image: repeating-linear-gradient(
-      45deg,
-      transparent,
-      transparent 40px,
-      var(--gold) 40px,
-      var(--gold) 41px
-    );
-  }
-
-  .hero-content {
-    position: relative;
     text-align: center;
-    max-width: 900px;
-    padding: 0 2rem;
-    animation: fadeUp 1s ease both;
+    margin-bottom: 0.5rem;
   }
 
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(30px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  .hero-badge {
-    display: inline-block;
-    border: 1px solid var(--gold);
-    color: var(--gold);
-    font-size: 0.7rem;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    padding: 0.4rem 1.5rem;
-    margin-bottom: 2rem;
-    animation: fadeUp 1s 0.2s ease both;
-  }
-
-  .hero h1 {
-    font-family: var(--font-display);
-    font-size: clamp(3rem, 8vw, 6rem);
-    font-weight: 700;
-    line-height: 1.1;
-    margin-bottom: 1.5rem;
-    animation: fadeUp 1s 0.3s ease both;
-  }
-
-  .hero h1 em {
-    font-style: italic;
-    color: var(--gold);
-  }
-
-  .hero p {
-    font-size: 1.1rem;
-    color: var(--text-muted);
-    max-width: 500px;
-    margin: 0 auto 2.5rem;
-    line-height: 1.8;
-    font-weight: 300;
-    animation: fadeUp 1s 0.4s ease both;
-  }
-
-  .hero-btns {
-    display: flex;
-    gap: 1rem;
-    justify-content: center;
-    flex-wrap: wrap;
-    animation: fadeUp 1s 0.5s ease both;
-  }
-
-  .btn-primary {
-    background: var(--gold);
-    color: var(--dark);
-    padding: 0.9rem 2.5rem;
-    font-family: var(--font-body);
-    font-size: 0.85rem;
-    font-weight: 600;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    border: none;
-    cursor: pointer;
-    text-decoration: none;
-    display: inline-block;
-    transition: all 0.3s;
-    border-radius: 2px;
-  }
-
-  .btn-primary:hover {
-    background: var(--gold-light);
-    transform: translateY(-2px);
-  }
-
-  .btn-outline {
-    background: transparent;
-    color: var(--cream);
-    padding: 0.9rem 2.5rem;
-    font-family: var(--font-body);
-    font-size: 0.85rem;
-    font-weight: 600;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    border: 1px solid rgba(245,240,232,0.4);
-    cursor: pointer;
-    text-decoration: none;
-    display: inline-block;
-    transition: all 0.3s;
-    border-radius: 2px;
-  }
-
-  .btn-outline:hover {
-    border-color: var(--gold);
-    color: var(--gold);
-    transform: translateY(-2px);
-  }
-
-  .hero-scroll {
-    position: absolute;
-    bottom: 2rem;
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.5rem;
-    color: var(--text-muted);
-    font-size: 0.7rem;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    animation: bounce 2s infinite;
-  }
-
-  @keyframes bounce {
-    0%, 100% { transform: translateX(-50%) translateY(0); }
-    50% { transform: translateX(-50%) translateY(8px); }
-  }
-
-  .scroll-line {
-    width: 1px;
-    height: 40px;
-    background: linear-gradient(to bottom, var(--gold), transparent);
-  }
-
-  /* SECTION STYLES */
-  section { padding: 6rem 5%; }
-
-  .section-label {
-    font-size: 0.7rem;
-    letter-spacing: 4px;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 1rem;
-  }
-
-  .section-title {
-    font-family: var(--font-display);
-    font-size: clamp(2rem, 4vw, 3rem);
-    font-weight: 600;
-    line-height: 1.2;
-    color: var(--cream);
-  }
-
-  .section-title em {
-    font-style: italic;
-    color: var(--gold);
-  }
-
-  .divider {
-    width: 60px;
-    height: 1px;
-    background: var(--gold);
-    margin: 1.5rem 0;
-  }
-
-  /* FEATURES */
-  .features {
-    background: var(--dark2);
-  }
-
-  .features-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 2rem;
-    margin-top: 4rem;
-  }
-
-  .feature-card {
+  .login-subtitle {
     text-align: center;
-    padding: 2.5rem 1.5rem;
-    border: 1px solid rgba(200,150,12,0.15);
-    transition: all 0.4s;
-    background: var(--dark3);
-  }
-
-  .feature-card:hover {
-    border-color: var(--gold);
-    transform: translateY(-5px);
-    background: rgba(200,150,12,0.05);
-  }
-
-  .feature-icon {
-    font-size: 2.5rem;
-    margin-bottom: 1.2rem;
-    display: block;
-  }
-
-  .feature-card h3 {
-    font-family: var(--font-display);
-    font-size: 1.2rem;
-    color: var(--cream);
-    margin-bottom: 0.8rem;
-  }
-
-  .feature-card p {
-    font-size: 0.9rem;
-    color: var(--text-muted);
-    line-height: 1.7;
-    font-weight: 300;
-  }
-
-  /* MENU SECTION */
-  .menu-section { background: var(--dark); }
-
-  .menu-header {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 1rem;
-    margin-bottom: 3rem;
-  }
-
-  .menu-tabs {
-    display: flex;
-    gap: 0;
-    flex-wrap: wrap;
-    border-bottom: 1px solid rgba(200,150,12,0.2);
-    margin-bottom: 3rem;
-  }
-
-  .menu-tab {
-    padding: 0.8rem 1.8rem;
     font-size: 0.8rem;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    font-weight: 500;
-    cursor: pointer;
-    border: none;
-    background: transparent;
-    color: var(--text-muted);
-    border-bottom: 2px solid transparent;
-    margin-bottom: -1px;
-    transition: all 0.3s;
-    font-family: var(--font-body);
-  }
-
-  .menu-tab:hover { color: var(--gold); }
-  .menu-tab.active {
-    color: var(--gold);
-    border-bottom-color: var(--gold);
-  }
-
-  .menu-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 1.5px;
-    background: rgba(200,150,12,0.1);
-  }
-
-  .menu-item {
-    background: var(--dark2);
-    padding: 1.8rem;
-    display: flex;
-    gap: 1.2rem;
-    transition: background 0.3s;
-    cursor: pointer;
-  }
-
-  .menu-item:hover { background: var(--dark3); }
-
-  .menu-img {
-    width: 90px;
-    height: 90px;
-    object-fit: cover;
-    border-radius: 4px;
-    flex-shrink: 0;
-    background: var(--dark3);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 2rem;
-  }
-
-  .menu-info { flex: 1; }
-
-  .menu-info h4 {
-    font-family: var(--font-display);
-    font-size: 1rem;
-    color: var(--cream);
-    margin-bottom: 0.4rem;
-  }
-
-  .menu-info p {
-    font-size: 0.82rem;
-    color: var(--text-muted);
-    line-height: 1.6;
-    margin-bottom: 0.8rem;
-    font-weight: 300;
-  }
-
-  .menu-footer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  .menu-price {
-    color: var(--gold);
-    font-weight: 600;
-    font-size: 1rem;
-  }
-
-  .badge {
-    font-size: 0.65rem;
-    padding: 0.25rem 0.6rem;
-    border-radius: 2px;
+    color: var(--muted);
+    margin-bottom: 2rem;
     letter-spacing: 1px;
     text-transform: uppercase;
-    font-weight: 600;
   }
 
-  .badge-new { background: rgba(200,150,12,0.2); color: var(--gold); }
-  .badge-hot { background: rgba(220,50,50,0.15); color: #e85; }
-  .badge-veg { background: rgba(50,180,50,0.15); color: #5c5; }
+  .form-field { margin-bottom: 1.2rem; }
+  .form-field label { display: block; font-size: 0.75rem; color: var(--muted2); margin-bottom: 0.5rem; font-weight: 500; letter-spacing: 0.5px; }
+  .form-field input, .form-field select, .form-field textarea {
+    width: 100%; background: var(--dark3); border: 1px solid var(--border);
+    color: var(--text); padding: 0.75rem 1rem; border-radius: 6px;
+    font-family: var(--font); font-size: 0.9rem; outline: none; transition: border-color 0.2s;
+  }
+  .form-field input:focus, .form-field select:focus, .form-field textarea:focus { border-color: var(--gold); }
+  .form-field select option { background: var(--dark3); }
 
-  .add-btn {
-    background: none;
-    border: 1px solid rgba(200,150,12,0.4);
+  .btn {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.7rem 1.4rem; border-radius: 6px; font-family: var(--font);
+    font-size: 0.85rem; font-weight: 500; cursor: pointer; border: none;
+    transition: all 0.2s; text-decoration: none;
+  }
+  .btn-gold { background: var(--gold); color: var(--dark); }
+  .btn-gold:hover { background: var(--gold-light); }
+  .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+  .btn-danger { background: rgba(239,68,68,0.15); border: 1px solid rgba(239,68,68,0.3); color: var(--danger); }
+  .btn-danger:hover { background: rgba(239,68,68,0.25); }
+  .btn-success { background: rgba(34,197,94,0.15); border: 1px solid rgba(34,197,94,0.3); color: var(--success); }
+  .btn-sm { padding: 0.4rem 0.8rem; font-size: 0.78rem; }
+
+  /* LAYOUT */
+  .layout { display: flex; min-height: 100vh; }
+
+  /* SIDEBAR */
+  .sidebar {
+    width: 240px; background: var(--dark2); border-right: 1px solid var(--border);
+    display: flex; flex-direction: column; position: fixed; top: 0; left: 0; bottom: 0;
+    z-index: 100; transition: transform 0.3s;
+  }
+
+  .sidebar-brand {
+    padding: 1.5rem;
+    border-bottom: 1px solid var(--border);
+    font-family: 'Playfair Display', serif;
     color: var(--gold);
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    font-size: 1.2rem;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.3s;
-    line-height: 1;
-  }
-
-  .add-btn:hover {
-    background: var(--gold);
-    color: var(--dark);
-  }
-
-  /* GALLERY */
-  .gallery-section { background: var(--dark2); }
-
-  .gallery-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    grid-template-rows: repeat(2, 200px);
-    gap: 4px;
-    margin-top: 3rem;
-  }
-
-  .gallery-item {
-    background: var(--dark3);
-    overflow: hidden;
-    position: relative;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 3rem;
-  }
-
-  .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 2; font-size: 5rem; }
-  .gallery-item:nth-child(4) { grid-column: span 2; }
-
-  .gallery-overlay {
-    position: absolute;
-    inset: 0;
-    background: rgba(200,150,12,0);
-    transition: 0.4s;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .gallery-item:hover .gallery-overlay {
-    background: rgba(200,150,12,0.2);
-  }
-
-  /* TESTIMONIALS */
-  .testimonials { background: var(--dark); }
-
-  .testimonials-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 2rem;
-    margin-top: 3rem;
-  }
-
-  .review-card {
-    background: var(--dark2);
-    border: 1px solid rgba(200,150,12,0.1);
-    padding: 2rem;
-    position: relative;
-  }
-
-  .review-card::before {
-    content: '"';
-    position: absolute;
-    top: 1rem;
-    right: 1.5rem;
-    font-family: var(--font-display);
-    font-size: 4rem;
-    color: rgba(200,150,12,0.2);
-    line-height: 1;
-  }
-
-  .stars {
-    color: var(--gold);
-    font-size: 0.9rem;
-    margin-bottom: 1rem;
-  }
-
-  .review-text {
-    font-size: 0.9rem;
-    color: var(--text-muted);
-    line-height: 1.8;
-    margin-bottom: 1.5rem;
-    font-weight: 300;
-    font-style: italic;
-  }
-
-  .reviewer {
-    display: flex;
-    align-items: center;
-    gap: 0.8rem;
-  }
-
-  .reviewer-avatar {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, var(--gold), var(--dark3));
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 600;
-    font-size: 0.9rem;
-    color: var(--dark);
-    flex-shrink: 0;
-  }
-
-  .reviewer-name {
-    font-size: 0.9rem;
-    font-weight: 500;
-    color: var(--cream);
-  }
-
-  .reviewer-date {
-    font-size: 0.75rem;
-    color: var(--text-muted);
-  }
-
-  /* RESERVATION */
-  .reservation-section {
-    background: var(--dark2);
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0;
-    padding: 0;
-  }
-
-  .reservation-left {
-    padding: 6rem 5%;
-    background: linear-gradient(135deg, rgba(200,150,12,0.1), rgba(200,150,12,0.03));
-    border-right: 1px solid rgba(200,150,12,0.15);
-  }
-
-  .reservation-right {
-    padding: 6rem 5%;
-  }
-
-  .form-group {
-    margin-bottom: 1.5rem;
-  }
-
-  .form-group label {
-    display: block;
-    font-size: 0.75rem;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--text-muted);
-    margin-bottom: 0.6rem;
-    font-weight: 500;
-  }
-
-  .form-group input,
-  .form-group select,
-  .form-group textarea {
-    width: 100%;
-    background: rgba(255,255,255,0.05);
-    border: 1px solid rgba(200,150,12,0.2);
-    color: var(--cream);
-    padding: 0.9rem 1.2rem;
-    font-family: var(--font-body);
-    font-size: 0.9rem;
-    outline: none;
-    transition: border-color 0.3s;
-    border-radius: 2px;
-  }
-
-  .form-group input:focus,
-  .form-group select:focus,
-  .form-group textarea:focus {
-    border-color: var(--gold);
-    background: rgba(200,150,12,0.05);
-  }
-
-  .form-group select option { background: var(--dark2); }
-
-  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-
-  /* CONTACT */
-  .contact-section { background: var(--dark); padding: 6rem 5%; }
-
-  .contact-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 3rem;
-    margin-top: 3rem;
-  }
-
-  .contact-item h4 {
-    font-size: 0.75rem;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 1rem;
-  }
-
-  .contact-item p, .contact-item a {
-    font-size: 0.9rem;
-    color: var(--text-muted);
-    line-height: 1.8;
-    text-decoration: none;
-    font-weight: 300;
-  }
-
-  .contact-item a:hover { color: var(--gold); }
-
-  /* FOOTER */
-  footer {
-    background: var(--dark);
-    border-top: 1px solid rgba(200,150,12,0.2);
-    padding: 3rem 5% 2rem;
-    display: grid;
-    grid-template-columns: 2fr 1fr 1fr;
-    gap: 3rem;
-  }
-
-  .footer-brand p {
-    font-size: 0.85rem;
-    color: var(--text-muted);
-    line-height: 1.8;
-    margin-top: 1rem;
-    max-width: 300px;
-    font-weight: 300;
-  }
-
-  .footer-links h4 {
-    font-size: 0.75rem;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 1.5rem;
-  }
-
-  .footer-links ul {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 0.8rem;
-  }
-
-  .footer-links a {
-    font-size: 0.85rem;
-    color: var(--text-muted);
-    text-decoration: none;
-    transition: color 0.3s;
-    font-weight: 300;
-  }
-
-  .footer-links a:hover { color: var(--gold); }
-
-  .footer-bottom {
-    padding: 1.5rem 5%;
-    border-top: 1px solid rgba(255,255,255,0.05);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 1rem;
-    background: var(--dark);
-  }
-
-  .footer-bottom p {
-    font-size: 0.78rem;
-    color: var(--text-muted);
-  }
-
-  .social-links {
-    display: flex;
-    gap: 1rem;
-  }
-
-  .social-link {
-    width: 36px;
-    height: 36px;
-    border: 1px solid rgba(200,150,12,0.3);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--text-muted);
-    text-decoration: none;
-    font-size: 0.85rem;
-    transition: all 0.3s;
-    border-radius: 2px;
-  }
-
-  .social-link:hover {
-    border-color: var(--gold);
-    color: var(--gold);
-  }
-
-  /* CART */
-  .cart-float {
-    position: fixed;
-    bottom: 2rem;
-    right: 2rem;
-    background: var(--gold);
-    color: var(--dark);
-    width: 56px;
-    height: 56px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
     font-size: 1.3rem;
-    cursor: pointer;
-    z-index: 999;
-    box-shadow: 0 4px 20px rgba(200,150,12,0.4);
-    border: none;
-    transition: transform 0.3s;
   }
 
-  .cart-float:hover { transform: scale(1.1); }
+  .sidebar-brand small { display: block; font-family: var(--font); font-size: 0.7rem; color: var(--muted); letter-spacing: 1px; margin-top: 0.2rem; }
 
-  .cart-count {
-    position: absolute;
-    top: -4px;
-    right: -4px;
-    background: #e54;
-    color: white;
-    width: 20px;
-    height: 20px;
-    border-radius: 50%;
+  .nav-section {
+    padding: 1rem 0;
+  }
+
+  .nav-label {
+    padding: 0.5rem 1.5rem;
     font-size: 0.65rem;
-    font-weight: 700;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    color: var(--muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 500;
   }
 
-  /* NOTIFICATION */
-  .notification {
-    position: fixed;
-    top: 5rem;
-    right: 2rem;
-    background: var(--dark2);
-    border: 1px solid var(--gold);
-    color: var(--cream);
-    padding: 1rem 1.5rem;
-    border-radius: 4px;
-    z-index: 9999;
-    transform: translateX(150%);
-    transition: transform 0.4s;
-    font-size: 0.9rem;
-    max-width: 280px;
+  .nav-item {
+    display: flex; align-items: center; gap: 0.75rem;
+    padding: 0.7rem 1.5rem; color: var(--muted2);
+    cursor: pointer; transition: all 0.2s; font-size: 0.88rem;
+    border-left: 3px solid transparent; user-select: none;
   }
 
-  .notification.show { transform: translateX(0); }
+  .nav-item:hover { color: var(--text); background: rgba(255,255,255,0.03); }
+  .nav-item.active { color: var(--gold); border-left-color: var(--gold); background: var(--gold-dim); }
+
+  .nav-icon { width: 18px; text-align: center; font-size: 1rem; }
+
+  .sidebar-bottom {
+    margin-top: auto;
+    padding: 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+
+  /* MAIN */
+  .main { margin-left: 240px; flex: 1; display: flex; flex-direction: column; min-height: 100vh; }
+
+  .topbar {
+    background: var(--dark2); border-bottom: 1px solid var(--border);
+    padding: 0 2rem; height: 60px; display: flex; align-items: center;
+    justify-content: space-between; position: sticky; top: 0; z-index: 50;
+  }
+
+  .topbar-title { font-size: 1rem; font-weight: 600; color: var(--text); }
+  .topbar-right { display: flex; align-items: center; gap: 1rem; }
+
+  .user-badge {
+    display: flex; align-items: center; gap: 0.6rem;
+    padding: 0.4rem 1rem; background: var(--dark3);
+    border: 1px solid var(--border); border-radius: 6px; font-size: 0.82rem;
+    cursor: pointer;
+  }
+
+  .user-dot {
+    width: 8px; height: 8px; background: var(--success);
+    border-radius: 50%; display: inline-block;
+  }
+
+  .page-content { padding: 2rem; flex: 1; }
+
+  /* PAGE MANAGEMENT */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* STAT CARDS */
+  .stats-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem; margin-bottom: 2rem;
+  }
+
+  .stat-card {
+    background: var(--dark2); border: 1px solid var(--border);
+    border-radius: 8px; padding: 1.5rem; position: relative; overflow: hidden;
+  }
+
+  .stat-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  }
+
+  .stat-card.gold::before { background: var(--gold); }
+  .stat-card.green::before { background: var(--success); }
+  .stat-card.blue::before { background: var(--info); }
+  .stat-card.orange::before { background: var(--warning); }
+  .stat-card.red::before { background: var(--danger); }
+
+  .stat-label { font-size: 0.75rem; color: var(--muted2); letter-spacing: 0.5px; margin-bottom: 0.5rem; }
+  .stat-value { font-size: 2rem; font-weight: 700; margin-bottom: 0.3rem; }
+  .stat-value.gold { color: var(--gold); }
+  .stat-value.green { color: var(--success); }
+  .stat-value.blue { color: var(--info); }
+  .stat-value.orange { color: var(--warning); }
+  .stat-value.red { color: var(--danger); }
+  .stat-sub { font-size: 0.75rem; color: var(--muted); }
+  .stat-icon { position: absolute; top: 1.5rem; right: 1.5rem; font-size: 2rem; opacity: 0.15; }
+
+  /* TABLE */
+  .table-card {
+    background: var(--dark2); border: 1px solid var(--border);
+    border-radius: 8px; overflow: hidden; margin-bottom: 1.5rem;
+  }
+
+  .table-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 1.5rem; border-bottom: 1px solid var(--border); flex-wrap: wrap; gap: 1rem;
+  }
+
+  .table-title { font-size: 0.9rem; font-weight: 600; }
+
+  .table-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
+  table { width: 100%; border-collapse: collapse; }
+  th { padding: 0.8rem 1.2rem; text-align: left; font-size: 0.72rem; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; font-weight: 500; border-bottom: 1px solid var(--border); }
+  td { padding: 0.9rem 1.2rem; font-size: 0.85rem; border-bottom: 1px solid rgba(255,255,255,0.03); vertical-align: middle; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: rgba(255,255,255,0.02); }
+
+  /* BADGES */
+  .badge {
+    display: inline-flex; align-items: center; padding: 0.25rem 0.6rem;
+    border-radius: 4px; font-size: 0.72rem; font-weight: 500; letter-spacing: 0.5px;
+  }
+  .badge-new, .badge-pending { background: rgba(59,130,246,0.15); color: var(--info); }
+  .badge-confirmed, .badge-paid, .badge-approved { background: rgba(34,197,94,0.15); color: var(--success); }
+  .badge-preparing { background: rgba(245,158,11,0.15); color: var(--warning); }
+  .badge-cancelled, .badge-failed, .badge-rejected { background: rgba(239,68,68,0.15); color: var(--danger); }
+  .badge-delivered, .badge-completed { background: rgba(200,150,12,0.15); color: var(--gold); }
+  .badge-ready { background: rgba(139,92,246,0.15); color: #a78bfa; }
+  .badge-hot { background: rgba(239,68,68,0.15); color: #fca5a5; }
+  .badge-veg { background: rgba(34,197,94,0.15); color: #86efac; }
+
+  /* SEARCH & FILTERS */
+  .filters {
+    display: flex; gap: 0.8rem; flex-wrap: wrap; align-items: center;
+    padding: 1rem 1.5rem; border-bottom: 1px solid var(--border); background: var(--dark3);
+  }
+
+  .search-input {
+    background: var(--dark2); border: 1px solid var(--border);
+    color: var(--text); padding: 0.5rem 1rem; border-radius: 6px;
+    font-family: var(--font); font-size: 0.85rem; outline: none;
+    transition: border-color 0.2s; flex: 1; min-width: 200px;
+  }
+  .search-input:focus { border-color: var(--gold); }
+
+  .filter-select {
+    background: var(--dark2); border: 1px solid var(--border);
+    color: var(--text); padding: 0.5rem 0.8rem; border-radius: 6px;
+    font-family: var(--font); font-size: 0.82rem; outline: none; cursor: pointer;
+  }
+  .filter-select option { background: var(--dark3); }
 
   /* MODAL */
   .modal-overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.9);
-    z-index: 10000;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 1rem;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.3s;
+    position: fixed; inset: 0; background: rgba(0,0,0,0.8);
+    z-index: 10000; display: flex; align-items: center; justify-content: center;
+    padding: 1rem; opacity: 0; pointer-events: none; transition: opacity 0.2s;
   }
-
   .modal-overlay.active { opacity: 1; pointer-events: all; }
 
-  .modal {
-    background: var(--dark2);
-    border: 1px solid rgba(200,150,12,0.3);
-    max-width: 900px;
-    width: 100%;
-    max-height: 90vh;
-    overflow-y: auto;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    transform: translateY(20px);
-    transition: transform 0.3s;
+  .modal-box {
+    background: var(--dark2); border: 1px solid var(--border);
+    border-radius: 10px; width: 100%; max-width: 520px;
+    max-height: 90vh; overflow-y: auto;
+    transform: translateY(10px); transition: transform 0.2s;
+  }
+  .modal-overlay.active .modal-box { transform: translateY(0); }
+
+  .modal-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 1.5rem; border-bottom: 1px solid var(--border);
+  }
+  .modal-head h3 { font-size: 0.95rem; font-weight: 600; }
+  .modal-close { background: none; border: 1px solid var(--border); color: var(--muted2); width: 32px; height: 32px; border-radius: 6px; cursor: pointer; font-size: 1rem; }
+
+  .modal-body { padding: 1.5rem; }
+  .modal-foot { padding: 1rem 1.5rem; border-top: 1px solid var(--border); display: flex; gap: 0.8rem; justify-content: flex-end; }
+
+  /* EMPTY STATE */
+  .empty-state {
+    text-align: center; padding: 4rem 2rem; color: var(--muted);
+  }
+  .empty-state .icon { font-size: 3rem; margin-bottom: 1rem; opacity: 0.4; }
+  .empty-state p { font-size: 0.9rem; }
+
+  /* TOAST */
+  .toast {
+    position: fixed; bottom: 2rem; right: 2rem; z-index: 99999;
+    background: var(--dark3); border: 1px solid var(--border);
+    border-radius: 8px; padding: 1rem 1.5rem;
+    font-size: 0.85rem; transform: translateY(100px); opacity: 0;
+    transition: all 0.3s; max-width: 300px;
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+  .toast.success { border-color: rgba(34,197,94,0.4); }
+  .toast.error { border-color: rgba(239,68,68,0.4); }
+
+  /* MENU ITEM GRID (for manage menu) */
+  .menu-manage-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem;
   }
 
-  .modal-overlay.active .modal { transform: translateY(0); }
+  .menu-card {
+    background: var(--dark3); border: 1px solid var(--border);
+    border-radius: 8px; padding: 1.2rem; display: flex; gap: 1rem;
+    transition: border-color 0.2s;
+  }
+  .menu-card:hover { border-color: rgba(200,150,12,0.3); }
 
-  .modal-img {
-    background: var(--dark3);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 6rem;
-    min-height: 300px;
+  .menu-card-emoji {
+    width: 56px; height: 56px; background: var(--dark4);
+    border-radius: 8px; display: flex; align-items: center; justify-content: center;
+    font-size: 1.8rem; flex-shrink: 0;
   }
 
-  .modal-body { padding: 3rem; }
+  .menu-card-info { flex: 1; min-width: 0; }
+  .menu-card-name { font-size: 0.9rem; font-weight: 600; margin-bottom: 0.3rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .menu-card-cat { font-size: 0.72rem; color: var(--muted); text-transform: capitalize; margin-bottom: 0.5rem; }
+  .menu-card-price { font-size: 1rem; font-weight: 700; color: var(--gold); margin-bottom: 0.6rem; }
+  .menu-card-actions { display: flex; gap: 0.4rem; }
 
-  .modal-close {
-    position: absolute;
-    top: 1rem;
-    right: 1rem;
-    background: none;
-    border: 1px solid rgba(200,150,12,0.3);
-    color: var(--cream);
-    width: 36px;
-    height: 36px;
-    cursor: pointer;
-    font-size: 1.2rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 2px;
+  /* TOGGLE */
+  .toggle {
+    position: relative; width: 40px; height: 22px;
+    display: inline-block; cursor: pointer;
+  }
+  .toggle input { opacity: 0; width: 0; height: 0; }
+  .toggle-slider {
+    position: absolute; inset: 0; background: var(--dark4);
+    border-radius: 22px; transition: 0.3s;
+    border: 1px solid var(--border);
+  }
+  .toggle-slider::before {
+    content: ''; position: absolute;
+    width: 16px; height: 16px; background: var(--muted);
+    border-radius: 50%; top: 2px; left: 2px; transition: 0.3s;
+  }
+  .toggle input:checked + .toggle-slider { background: var(--gold-dim); border-color: var(--gold); }
+  .toggle input:checked + .toggle-slider::before { transform: translateX(18px); background: var(--gold); }
+
+  /* FORM GRID */
+  .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  /* CHART PLACEHOLDER */
+  .chart-placeholder {
+    background: var(--dark3); border-radius: 8px; height: 200px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--muted); font-size: 0.85rem; border: 1px dashed var(--border);
+    margin-top: 1rem;
   }
 
-  /* RESPONSIVE */
+  .order-status-flow {
+    display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.5rem;
+  }
+  .status-step {
+    padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.72rem;
+    background: var(--dark4); color: var(--muted); cursor: pointer;
+    border: 1px solid var(--border); transition: all 0.2s;
+  }
+  .status-step:hover { border-color: var(--gold); color: var(--gold); }
+  .status-step.current { background: var(--gold-dim); color: var(--gold); border-color: var(--gold); }
+
+  /* MOBILE */
   @media (max-width: 768px) {
-    .nav-links { display: none; flex-direction: column; position: fixed; inset: 0; top: 60px; background: var(--dark); padding: 2rem; gap: 1.5rem; z-index: 999; }
-    .nav-links.open { display: flex; }
-    .hamburger { display: flex; }
-    .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
-    .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 1; }
-    .gallery-item:nth-child(4) { grid-column: span 1; }
-    .reservation-section { grid-template-columns: 1fr; }
-    .reservation-left { border-right: none; border-bottom: 1px solid rgba(200,150,12,0.15); }
-    footer { grid-template-columns: 1fr; }
-    .form-row { grid-template-columns: 1fr; }
-    .modal { grid-template-columns: 1fr; }
-    .modal-img { display: none; }
+    .sidebar { transform: translateX(-100%); }
+    .sidebar.open { transform: translateX(0); }
+    .main { margin-left: 0; }
+    .stats-grid { grid-template-columns: 1fr 1fr; }
+    .form-grid-2 { grid-template-columns: 1fr; }
   }
 
-  /* LOADING */
-  .page-loader {
-    position: fixed;
-    inset: 0;
-    background: var(--dark);
-    z-index: 99999;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    gap: 1rem;
-    transition: opacity 0.5s;
-  }
-
-  .page-loader.hide { opacity: 0; pointer-events: none; }
-
-  .loader-logo {
-    font-family: var(--font-display);
-    font-size: 2rem;
-    color: var(--gold);
-  }
-
-  .loader-bar {
-    width: 100px;
-    height: 1px;
-    background: rgba(200,150,12,0.2);
-    position: relative;
-    overflow: hidden;
-  }
-
-  .loader-bar::after {
-    content: '';
-    position: absolute;
-    left: -100%;
-    top: 0;
-    height: 100%;
-    width: 100%;
-    background: var(--gold);
-    animation: loading 1.5s ease infinite;
-  }
-
-  @keyframes loading {
-    0% { left: -100%; }
-    100% { left: 100%; }
-  }
-
-  /* SCROLL ANIMATION */
-  .animate-on-scroll {
-    opacity: 0;
-    transform: translateY(30px);
-    transition: opacity 0.7s, transform 0.7s;
-  }
-
-  .animate-on-scroll.visible {
-    opacity: 1;
-    transform: none;
-  }
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: var(--dark); }
+  ::-webkit-scrollbar-thumb { background: var(--dark4); border-radius: 5px; }
 </style>
 </head>
 <body>
 
-<!-- LOADER -->
-<div class="page-loader" id="loader">
-  <div class="loader-logo">Sky Dine</div>
-  <div class="loader-bar"></div>
-</div>
-
-<!-- NAVBAR -->
-<nav id="navbar">
-  <a href="#" class="logo">Sky <span>Dine</span></a>
-  <ul class="nav-links" id="navLinks">
-    <li><a href="#menu">Menu</a></li>
-    <li><a href="#gallery">Gallery</a></li>
-    <li><a href="#reviews">Reviews</a></li>
-    <li><a href="#reservation">Reservation</a></li>
-    <li><a href="#contact">Contact</a></li>
-    <li><a href="#reservation" class="nav-btn">Book a Table</a></li>
-  </ul>
-  <button class="hamburger" id="hamburger" onclick="toggleMenu()">
-    <span></span><span></span><span></span>
-  </button>
-</nav>
-
-<!-- HERO -->
-<section class="hero" id="home">
-  <div class="hero-bg"></div>
-  <div class="hero-pattern"></div>
-  <div class="hero-content">
-    <div class="hero-badge">✦ Sylhet's Finest Dining Experience ✦</div>
-    <h1>Where Every<br>Meal is an <em>Art</em></h1>
-    <p>Indulge in exquisite flavors crafted with passion. From local delicacies to international cuisine — Sky Dine brings you a dining experience beyond the ordinary.</p>
-    <div class="hero-btns">
-      <a href="#menu" class="btn-primary">Explore Menu</a>
-      <a href="#reservation" class="btn-outline">Reserve a Table</a>
+<!-- LOGIN -->
+<div class="login-screen" id="loginScreen">
+  <div class="login-box">
+    <div class="login-logo">Sky Dine</div>
+    <div class="login-subtitle">Admin Dashboard</div>
+    <div class="form-field">
+      <label>Email Address</label>
+      <input type="email" id="loginEmail" placeholder="admin@skydinesylhet.com" value="admin@skydinesylhet.com">
     </div>
-  </div>
-  <div class="hero-scroll">
-    <div class="scroll-line"></div>
-    <span>Scroll</span>
-  </div>
-</section>
-
-<!-- FEATURES -->
-<section class="features">
-  <div style="text-align:center; margin-bottom: 1rem;">
-    <div class="section-label">Why Choose Us</div>
-    <h2 class="section-title">A Dining Experience <em>Like No Other</em></h2>
-  </div>
-  <div class="features-grid">
-    <div class="feature-card animate-on-scroll">
-      <span class="feature-icon">🍽️</span>
-      <h3>Fine Dining</h3>
-      <p>Premium ambiance with curated interiors designed for memorable evenings and celebrations.</p>
+    <div class="form-field">
+      <label>Password</label>
+      <input type="password" id="loginPassword" placeholder="••••••••" value="Admin@123">
     </div>
-    <div class="feature-card animate-on-scroll">
-      <span class="feature-icon">👨‍🍳</span>
-      <h3>Master Chefs</h3>
-      <p>Our expert chefs bring years of culinary experience from around the world to your plate.</p>
-    </div>
-    <div class="feature-card animate-on-scroll">
-      <span class="feature-icon">🌿</span>
-      <h3>Fresh Ingredients</h3>
-      <p>Locally sourced, farm-fresh ingredients prepared daily to ensure quality and taste.</p>
-    </div>
-    <div class="feature-card animate-on-scroll">
-      <span class="feature-icon">🛵</span>
-      <h3>Fast Delivery</h3>
-      <p>Hot and fresh food delivered to your doorstep within 30-45 minutes across Sylhet.</p>
-    </div>
-    <div class="feature-card animate-on-scroll">
-      <span class="feature-icon">⭐</span>
-      <h3>Top Rated</h3>
-      <p>Consistently rated 4.8+ by thousands of satisfied customers in Sylhet city.</p>
-    </div>
-  </div>
-</section>
-
-<!-- MENU SECTION -->
-<section class="menu-section" id="menu">
-  <div class="menu-header">
-    <div>
-      <div class="section-label">Our Offerings</div>
-      <h2 class="section-title">The <em>Menu</em></h2>
-      <div class="divider"></div>
-    </div>
-    <a href="#reservation" class="btn-outline">Order Online</a>
-  </div>
-
-  <div class="menu-tabs">
-    <button class="menu-tab active" onclick="filterMenu('all', this)">All Items</button>
-    <button class="menu-tab" onclick="filterMenu('starters', this)">Starters</button>
-    <button class="menu-tab" onclick="filterMenu('mains', this)">Main Course</button>
-    <button class="menu-tab" onclick="filterMenu('grills', this)">Grills & BBQ</button>
-    <button class="menu-tab" onclick="filterMenu('biryani', this)">Biryani</button>
-    <button class="menu-tab" onclick="filterMenu('desserts', this)">Desserts</button>
-    <button class="menu-tab" onclick="filterMenu('drinks', this)">Drinks</button>
-  </div>
-
-  <div class="menu-grid" id="menuGrid">
-    <!-- Items injected by JS -->
-  </div>
-</section>
-
-<!-- GALLERY -->
-<section class="gallery-section" id="gallery">
-  <div class="section-label">Moments & Ambiance</div>
-  <h2 class="section-title">A Glimpse of <em>Sky Dine</em></h2>
-  <div class="gallery-grid">
-    <div class="gallery-item" style="background: linear-gradient(135deg, #1a1205, #2a1d0a);">🍛<div class="gallery-overlay"></div></div>
-    <div class="gallery-item" style="background: linear-gradient(135deg, #0d1a0d, #152015);">🥗<div class="gallery-overlay"></div></div>
-    <div class="gallery-item" style="background: linear-gradient(135deg, #1a0d0d, #200f0f);">🍖<div class="gallery-overlay"></div></div>
-    <div class="gallery-item" style="background: linear-gradient(135deg, #0d0d1a, #101028);">🍰<div class="gallery-overlay"></div></div>
-    <div class="gallery-item" style="background: linear-gradient(135deg, #1a1205, #251a08);">🥘<div class="gallery-overlay"></div></div>
-  </div>
-</section>
-
-<!-- REVIEWS -->
-<section class="testimonials" id="reviews">
-  <div style="text-align:center; margin-bottom: 1rem;">
-    <div class="section-label">What Guests Say</div>
-    <h2 class="section-title">Stories of <em>Delight</em></h2>
-    <div class="divider" style="margin: 1.5rem auto;"></div>
-  </div>
-  <div class="testimonials-grid" id="reviewsGrid">
-    <!-- Injected by JS -->
-  </div>
-</section>
-
-<!-- RESERVATION -->
-<div class="reservation-section" id="reservation">
-  <div class="reservation-left">
-    <div class="section-label">Visit Us</div>
-    <h2 class="section-title">Make a<br><em>Reservation</em></h2>
-    <div class="divider"></div>
-    <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.8; margin-bottom: 2rem; font-weight: 300;">
-      Reserve your table at Sky Dine Sylhet and enjoy an unforgettable dining experience. Walk-ins welcome, but reservations are recommended for weekends.
+    <button class="btn btn-gold" style="width:100%;justify-content:center;" onclick="handleLogin()">
+      Sign In to Dashboard
+    </button>
+    <p style="text-align:center;font-size:0.75rem;color:var(--muted);margin-top:1.5rem;">
+      Sky Dine Sylhet · Admin Portal v1.0
     </p>
-    <div class="contact-grid" style="grid-template-columns: 1fr; gap: 1.5rem; margin-top: 0;">
-      <div class="contact-item">
-        <h4>📍 Address</h4>
-        <p>Sky Dine Restaurant<br>Sylhet, Bangladesh</p>
-      </div>
-      <div class="contact-item">
-        <h4>🕐 Hours</h4>
-        <p>Saturday – Thursday: 11 AM – 11 PM<br>Friday: 2 PM – 11 PM</p>
-      </div>
-      <div class="contact-item">
-        <h4>📞 Call</h4>
-        <a href="tel:+8801XXXXXXXXX">+880 1XXX-XXXXXX</a>
-      </div>
-    </div>
-  </div>
-  <div class="reservation-right">
-    <h3 style="font-family: var(--font-display); font-size: 1.5rem; margin-bottom: 2rem; color: var(--cream);">Book Your Table</h3>
-    <form id="reservationForm" onsubmit="submitReservation(event)">
-      <div class="form-row">
-        <div class="form-group">
-          <label>First Name</label>
-          <input type="text" placeholder="Arif" required>
-        </div>
-        <div class="form-group">
-          <label>Last Name</label>
-          <input type="text" placeholder="Ahmed" required>
-        </div>
-      </div>
-      <div class="form-group">
-        <label>Phone Number</label>
-        <input type="tel" placeholder="+880 1XXX-XXXXXX" required>
-      </div>
-      <div class="form-group">
-        <label>Email Address</label>
-        <input type="email" placeholder="your@email.com">
-      </div>
-      <div class="form-row">
-        <div class="form-group">
-          <label>Date</label>
-          <input type="date" required>
-        </div>
-        <div class="form-group">
-          <label>Time</label>
-          <input type="time" required>
-        </div>
-      </div>
-      <div class="form-group">
-        <label>Number of Guests</label>
-        <select required>
-          <option value="">Select guests</option>
-          <option>1 Guest</option>
-          <option>2 Guests</option>
-          <option>3 Guests</option>
-          <option>4 Guests</option>
-          <option>5-6 Guests</option>
-          <option>7-10 Guests</option>
-          <option>10+ Guests (Private Event)</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label>Special Requests</label>
-        <textarea rows="3" placeholder="Dietary requirements, occasion, etc."></textarea>
-      </div>
-      <button type="submit" class="btn-primary" style="width: 100%; padding: 1rem;">Confirm Reservation</button>
-    </form>
   </div>
 </div>
 
-<!-- CONTACT -->
-<section class="contact-section" id="contact">
-  <div class="section-label">Find Us</div>
-  <h2 class="section-title">Get in <em>Touch</em></h2>
-  <div class="contact-grid">
-    <div class="contact-item">
-      <h4>Location</h4>
-      <p>Sky Dine Restaurant<br>Sylhet, Bangladesh</p>
+<!-- DASHBOARD -->
+<div class="layout" id="dashboardLayout" style="display:none;">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      Sky Dine
+      <small>Admin Dashboard</small>
     </div>
-    <div class="contact-item">
-      <h4>Opening Hours</h4>
-      <p>Sat – Thu: 11:00 AM – 11:00 PM<br>Friday: 2:00 PM – 11:00 PM</p>
+    <nav style="flex:1;overflow-y:auto;">
+      <div class="nav-section">
+        <div class="nav-label">Main</div>
+        <div class="nav-item active" onclick="navigate('dashboard', this)">
+          <span class="nav-icon">📊</span> Dashboard
+        </div>
+        <div class="nav-item" onclick="navigate('orders', this)">
+          <span class="nav-icon">🛒</span> Orders
+          <span id="pendingOrdersBadge" style="margin-left:auto;background:var(--danger);color:white;border-radius:10px;padding:2px 6px;font-size:0.65rem;display:none;"></span>
+        </div>
+        <div class="nav-item" onclick="navigate('reservations', this)">
+          <span class="nav-icon">📅</span> Reservations
+          <span id="pendingResBadge" style="margin-left:auto;background:var(--warning);color:var(--dark);border-radius:10px;padding:2px 6px;font-size:0.65rem;display:none;"></span>
+        </div>
+      </div>
+      <div class="nav-section">
+        <div class="nav-label">Manage</div>
+        <div class="nav-item" onclick="navigate('menu', this)">
+          <span class="nav-icon">🍽️</span> Menu Items
+        </div>
+        <div class="nav-item" onclick="navigate('reviews', this)">
+          <span class="nav-icon">⭐</span> Reviews
+        </div>
+      </div>
+      <div class="nav-section">
+        <div class="nav-label">Admin</div>
+        <div class="nav-item" onclick="navigate('users', this)">
+          <span class="nav-icon">👥</span> Staff & Users
+        </div>
+        <div class="nav-item" onclick="navigate('settings', this)">
+          <span class="nav-icon">⚙️</span> Settings
+        </div>
+      </div>
+    </nav>
+    <div class="sidebar-bottom">
+      <div style="font-size:0.78rem;color:var(--muted2);margin-bottom:0.8rem;">
+        <div style="font-weight:500;color:var(--text);" id="sidebarUser">Admin</div>
+        <div>Sky Dine Sylhet</div>
+      </div>
+      <button class="btn btn-outline btn-sm" onclick="handleLogout()" style="width:100%;justify-content:center;">
+        Sign Out
+      </button>
     </div>
-    <div class="contact-item">
-      <h4>Contact</h4>
-      <a href="tel:+880">+880 1XXX-XXXXXX</a><br>
-      <a href="mailto:info@skydinesylhet.com">info@skydinesylhet.com</a>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <div class="topbar">
+      <div style="display:flex;align-items:center;gap:1rem;">
+        <button onclick="document.getElementById('sidebar').classList.toggle('open')"
+          style="background:none;border:none;color:var(--text);font-size:1.2rem;cursor:pointer;display:none;" id="menuBtn">☰</button>
+        <div class="topbar-title" id="topbarTitle">Dashboard</div>
+      </div>
+      <div class="topbar-right">
+        <div id="apiStatus" style="font-size:0.75rem;color:var(--muted);">● Connecting...</div>
+        <div class="user-badge">
+          <span class="user-dot"></span>
+          <span id="topbarUser">Admin</span>
+        </div>
+      </div>
     </div>
-    <div class="contact-item">
-      <h4>Follow Us</h4>
-      <a href="https://www.facebook.com/skydinesylhet" target="_blank">Facebook: @skydinesylhet</a>
-    </div>
-  </div>
-</section>
 
-<!-- FOOTER -->
-<footer>
-  <div class="footer-brand">
-    <div class="logo" style="font-size: 1.5rem;">Sky <span>Dine</span></div>
-    <p>Experience the finest dining in Sylhet. Crafted with love, served with elegance — Sky Dine is where memories are made over great food.</p>
-    <div class="social-links" style="margin-top: 1.5rem;">
-      <a href="https://www.facebook.com/skydinesylhet" class="social-link" target="_blank">f</a>
-      <a href="#" class="social-link">in</a>
-      <a href="#" class="social-link">ig</a>
-    </div>
-  </div>
-  <div class="footer-links">
-    <h4>Quick Links</h4>
-    <ul>
-      <li><a href="#menu">Menu</a></li>
-      <li><a href="#reservation">Reservations</a></li>
-      <li><a href="#gallery">Gallery</a></li>
-      <li><a href="#reviews">Reviews</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-  </div>
-  <div class="footer-links">
-    <h4>Dining Options</h4>
-    <ul>
-      <li><a href="#">Dine-In</a></li>
-      <li><a href="#">Takeaway</a></li>
-      <li><a href="#">Home Delivery</a></li>
-      <li><a href="#">Private Events</a></li>
-      <li><a href="#">Catering</a></li>
-    </ul>
-  </div>
-</footer>
+    <div class="page-content">
 
-<div class="footer-bottom">
-  <p>© 2025 Sky Dine Sylhet. All rights reserved.</p>
-  <p style="color: var(--gold); font-size: 0.75rem;">Powered by Sky Dine Digital</p>
-</div>
+      <!-- DASHBOARD PAGE -->
+      <div class="page active" id="page-dashboard">
+        <div class="stats-grid" id="statsGrid">
+          <div class="stat-card gold">
+            <div class="stat-icon">💰</div>
+            <div class="stat-label">Today's Revenue</div>
+            <div class="stat-value gold" id="statTodayRevenue">৳0</div>
+            <div class="stat-sub" id="statTotalRevenue">Total: ৳0</div>
+          </div>
+          <div class="stat-card green">
+            <div class="stat-icon">🛒</div>
+            <div class="stat-label">Today's Orders</div>
+            <div class="stat-value green" id="statTodayOrders">0</div>
+            <div class="stat-sub" id="statTotalOrders">Total: 0</div>
+          </div>
+          <div class="stat-card blue">
+            <div class="stat-icon">📅</div>
+            <div class="stat-label">Today's Reservations</div>
+            <div class="stat-value blue" id="statTodayRes">0</div>
+            <div class="stat-sub" id="statTotalRes">Total: 0</div>
+          </div>
+          <div class="stat-card orange">
+            <div class="stat-icon">⏳</div>
+            <div class="stat-label">Pending Orders</div>
+            <div class="stat-value orange" id="statPendingOrders">0</div>
+            <div class="stat-sub" id="statPendingRes">0 pending reservations</div>
+          </div>
+          <div class="stat-card red">
+            <div class="stat-icon">⭐</div>
+            <div class="stat-label">Pending Reviews</div>
+            <div class="stat-value red" id="statPendingReviews">0</div>
+            <div class="stat-sub">Awaiting approval</div>
+          </div>
+        </div>
 
-<!-- CART BUTTON -->
-<button class="cart-float" onclick="openCart()">
-  🛒
-  <span class="cart-count" id="cartCount" style="display:none">0</span>
-</button>
+        <div class="table-card">
+          <div class="table-header">
+            <div class="table-title">Recent Orders</div>
+            <button class="btn btn-outline btn-sm" onclick="navigate('orders', document.querySelector('[onclick*=orders]'))">View All →</button>
+          </div>
+          <table>
+            <thead>
+              <tr><th>Order #</th><th>Customer</th><th>Items</th><th>Total</th><th>Type</th><th>Status</th><th>Time</th></tr>
+            </thead>
+            <tbody id="recentOrdersTable">
+              <tr><td colspan="7"><div class="empty-state"><div class="icon">🛒</div><p>No recent orders</p></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
 
-<!-- NOTIFICATION -->
-<div class="notification" id="notification"></div>
+      <!-- ORDERS PAGE -->
+      <div class="page" id="page-orders">
+        <div class="table-card">
+          <div class="table-header">
+            <div class="table-title">All Orders</div>
+            <div class="table-actions">
+              <button class="btn btn-outline btn-sm" onclick="loadOrders()">↻ Refresh</button>
+            </div>
+          </div>
+          <div class="filters">
+            <input type="text" class="search-input" placeholder="Search by order number or customer..." id="orderSearch" oninput="filterOrdersUI()">
+            <select class="filter-select" id="orderStatusFilter" onchange="filterOrdersUI()">
+              <option value="">All Status</option>
+              <option value="new">New</option>
+              <option value="confirmed">Confirmed</option>
+              <option value="preparing">Preparing</option>
+              <option value="ready">Ready</option>
+              <option value="delivered">Delivered</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+            <select class="filter-select" id="orderTypeFilter" onchange="filterOrdersUI()">
+              <option value="">All Types</option>
+              <option value="delivery">Delivery</option>
+              <option value="takeaway">Takeaway</option>
+              <option value="dine-in">Dine-In</option>
+            </select>
+          </div>
+          <table>
+            <thead>
+              <tr><th>Order #</th><th>Customer</th><th>Items</th><th>Total</th><th>Type</th><th>Payment</th><th>Status</th><th>Date</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="ordersTable">
+              <tr><td colspan="9"><div class="empty-state"><div class="icon">🛒</div><p>Loading orders...</p></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
 
-<!-- MODAL -->
-<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
-  <div class="modal" id="modal">
-    <div class="modal-img" id="modalImg"></div>
-    <div class="modal-body" id="modalBody"></div>
-  </div>
-</div>
+      <!-- RESERVATIONS PAGE -->
+      <div class="page" id="page-reservations">
+        <div class="table-card">
+          <div class="table-header">
+            <div class="table-title">All Reservations</div>
+            <div class="table-actions">
+              <input type="date" class="filter-select" id="resDateFilter" onchange="loadReservations()">
+              <button class="btn btn-outline btn-sm" onclick="loadReservations()">↻ Refresh</button>
+            </div>
+          </div>
+          <div class="filters">
+            <select class="filter-select" id="resStatusFilter" onchange="loadReservations()">
+              <option value="">All Status</option>
+              <option value="pending">Pending</option>
+              <option value="confirmed">Confirmed</option>
+              <option value="cancelled">Cancelled</option>
+              <option value="completed">Completed</option>
+            </select>
+          </div>
+          <table>
+            <thead>
+              <tr><th>Name</th><th>Phone</th><th>Date & Time</th><th>Guests</th><th>Special Requests</th><th>Status</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="reservationsTable">
+              <tr><td colspan="7"><div class="empty-state"><div class="icon">📅</div><p>Loading reservations...</p></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
 
-<script>
-// DATA
-const menuItems = [
-  { id: 1, name: 'Chicken Tikka', category: 'starters', price: 280, emoji: '🍗', desc: 'Tender chicken marinated in spices, grilled to perfection in a clay oven.', badge: 'hot', tags: ['Non-Veg', 'Spicy'] },
-  { id: 2, name: 'Veg Spring Rolls', category: 'starters', price: 180, emoji: '🥗', desc: 'Crispy golden rolls filled with fresh vegetables and oriental herbs.', badge: 'veg', tags: ['Veg', 'Crispy'] },
-  { id: 3, name: 'Soup of the Day', category: 'starters', price: 150, emoji: '🍲', desc: 'Chef\'s special daily soup prepared fresh with seasonal ingredients.', badge: null, tags: ['Fresh'] },
-  { id: 4, name: 'Kacchi Biryani', category: 'biryani', price: 380, emoji: '🍛', desc: 'Authentic Bangladeshi kacchi with tender mutton and fragrant basmati rice.', badge: 'hot', tags: ['Signature', 'Must Try'] },
-  { id: 5, name: 'Chicken Biryani', category: 'biryani', price: 280, emoji: '🍚', desc: 'Aromatic basmati rice layered with spiced chicken cooked in dum style.', badge: null, tags: ['Bestseller'] },
-  { id: 6, name: 'Vegetable Biryani', category: 'biryani', price: 220, emoji: '🌱', desc: 'Fragrant rice with fresh vegetables and whole spices. A vegetarian delight.', badge: 'veg', tags: ['Veg'] },
-  { id: 7, name: 'Butter Chicken', category: 'mains', price: 320, emoji: '🍗', desc: 'Rich, creamy tomato-based curry with tender chicken pieces. A classic.', badge: 'new', tags: ['Creamy', 'Mild'] },
-  { id: 8, name: 'Hilsa Fish Curry', category: 'mains', price: 450, emoji: '🐟', desc: 'Traditional Bengali hilsa fish cooked with mustard and turmeric. A Sylheti specialty.', badge: null, tags: ['Signature', 'Bengali'] },
-  { id: 9, name: 'Dal Makhani', category: 'mains', price: 200, emoji: '🫘', desc: 'Slow-cooked black lentils in a rich buttery sauce. Comfort food at its finest.', badge: 'veg', tags: ['Veg', 'Comfort'] },
-  { id: 10, name: 'Mixed Grill Platter', category: 'grills', price: 650, emoji: '🍖', desc: 'A feast of chicken, mutton, and beef kebabs with mint chutney and naan.', badge: 'hot', tags: ['Sharing', 'Premium'] },
-  { id: 11, name: 'Seekh Kebab', category: 'grills', price: 320, emoji: '🥩', desc: 'Spiced minced meat skewers grilled over charcoal. Smoky and succulent.', badge: null, tags: ['Smoky'] },
-  { id: 12, name: 'Tandoori Chicken', category: 'grills', price: 360, emoji: '🍗', desc: 'Classic whole chicken marinated overnight and roasted in a clay tandoor.', badge: null, tags: ['Classic'] },
-  { id: 13, name: 'Mango Mousse', category: 'desserts', price: 150, emoji: '🥭', desc: 'Silky smooth mango mousse made with Bangladeshi alphonso mangoes. Seasonal.', badge: 'new', tags: ['Seasonal', 'Light'] },
-  { id: 14, name: 'Gulab Jamun', category: 'desserts', price: 120, emoji: '🍮', desc: 'Golden milk-solid dumplings soaked in rose-flavored sugar syrup. Served warm.', badge: null, tags: ['Classic', 'Sweet'] },
-  { id: 15, name: 'Ras Malai', category: 'desserts', price: 140, emoji: '🍨', desc: 'Soft cottage cheese patties in chilled sweetened milk with cardamom and saffron.', badge: null, tags: ['Chilled'] },
-  { id: 16, name: 'Fresh Lime Soda', category: 'drinks', price: 80, emoji: '🥤', desc: 'Refreshing freshly squeezed lime with soda, mint, and a pinch of black salt.', badge: null, tags: ['Refreshing'] },
-  { id: 17, name: 'Mango Lassi', category: 'drinks', price: 120, emoji: '🥛', desc: 'Thick, creamy yoghurt-based drink blended with fresh mango pulp and cardamom.', badge: 'new', tags: ['Creamy', 'Fruity'] },
-  { id: 18, name: 'Borhani', category: 'drinks', price: 80, emoji: '🫙', desc: 'Traditional Bangladeshi spiced yoghurt drink. A perfect accompaniment to biryani.', badge: null, tags: ['Traditional'] },
-];
+      <!-- MENU PAGE -->
+      <div class="page" id="page-menu">
+        <div class="table-card" style="margin-bottom:1rem;">
+          <div class="table-header">
+            <div class="table-title">Menu Items</div>
+            <div class="table-actions">
+              <select class="filter-select" id="menuCatFilter" onchange="filterMenuUI()">
+                <option value="">All Categories</option>
+                <option value="starters">Starters</option>
+                <option value="mains">Main Course</option>
+                <option value="biryani">Biryani</option>
+                <option value="grills">Grills & BBQ</option>
+                <option value="desserts">Desserts</option>
+                <option value="drinks">Drinks</option>
+              </select>
+              <button class="btn btn-gold btn-sm" onclick="openAddMenu()">+ Add Item</button>
+            </div>
+          </div>
+        </div>
+        <div class="menu-manage-grid" id="menuGrid">
+          <div class="empty-state"><div class="icon">🍽️</div><p>Loading menu...</p></div>
+        </div>
+      </div>
 
-const reviews = [
-  { name: 'Rahul Ahmed', rating: 5, text: 'Absolutely outstanding! The Kacchi Biryani at Sky Dine is the best I\'ve had in Sylhet. The ambiance is top-notch and the staff are incredibly warm and welcoming.', date: 'March 2025' },
-  { name: 'Priya Sharma', rating: 5, text: 'We celebrated our anniversary here and it was magical. The food was exquisite, especially the Mixed Grill Platter. Highly recommend for special occasions!', date: 'February 2025' },
-  { name: 'Minhaj Hassan', rating: 5, text: 'Sky Dine has redefined dining in Sylhet. Every dish is crafted with such care and attention to detail. The Hilsa Fish Curry tasted just like my grandmother used to make.', date: 'January 2025' },
-  { name: 'Sadia Islam', rating: 5, text: 'The desserts here are unbelievable! Mango Mousse and Ras Malai — I could eat here every day. Service is prompt and the overall experience is 10/10.', date: 'December 2024' },
-  { name: 'Farhan Kabir', rating: 5, text: 'Ordered delivery and everything arrived hot and fresh within 35 minutes. Packaging is premium, food is amazing. Sky Dine is my go-to for celebrations.', date: 'November 2024' },
-  { name: 'Tasneem Chowdhury', rating: 5, text: 'The Butter Chicken was out of this world! Rich, creamy, and perfectly spiced. The naan was pillowy soft. Sky Dine never disappoints — a Sylhet institution!', date: 'October 2024' },
-];
+      <!-- REVIEWS PAGE -->
+      <div class="page" id="page-reviews">
+        <div class="table-card">
+          <div class="table-header">
+            <div class="table-title">Customer Reviews</div>
+            <div class="table-actions">
+              <button class="btn btn-outline btn-sm" onclick="loadReviews()">↻ Refresh</button>
+            </div>
+          </div>
+          <div class="filters">
+            <select class="filter-select" id="reviewFilter" onchange="loadReviews()">
+              <option value="">All Reviews</option>
+              <option value="pending">Pending</option>
+              <option value="approved">Approved</option>
+            </select>
+          </div>
+          <table>
+            <thead>
+              <tr><th>Reviewer</th><th>Rating</th><th>Review</th><th>Date</th><th>Status</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="reviewsTable">
+              <tr><td colspan="6"><div class="empty-state"><div class="icon">⭐</div><p>Loading reviews...</p></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
 
-let cart = [];
-let activeCategory = 'all';
+      <!-- USERS PAGE -->
+      <div class="page" id="page-users">
+        <div class="table-card">
+          <div class="table-header">
+            <div class="table-title">Staff & Users</div>
+            <button class="btn btn-gold btn-sm" onclick="openAddUser()">+ Add Staff</button>
+          </div>
+          <table>
+            <thead>
+              <tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Joined</th></tr>
+            </thead>
+            <tbody id="usersTable">
+              <tr><td colspan="5"><div class="empty-state"><div class="icon">👥</div><p>Loading users...</p></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
 
-// RENDER MENU
-function renderMenu(category = 'all') {
-  const grid = document.getElementById('menuGrid');
-  const filtered = category === 'all' ? menuItems : menuItems.filter(i => i.category === category);
-  grid.innerHTML = filtered.map(item => `
-    <div class="menu-item" onclick="openModal(${item.id})">
-      <div class="menu-img">${item.emoji}</div>
-      <div class="menu-info">
-        <h4>${item.name}</h4>
-        <p>${item.desc}</p>
-        <div class="menu-footer">
-          <span class="menu-price">৳${item.price}</span>
-          <div style="display:flex;gap:0.5rem;align-items:center;">
-            ${item.badge ? `<span class="badge badge-${item.badge}">${item.badge}</span>` : ''}
-            <button class="add-btn" onclick="addToCart(event, ${item.id})">+</button>
+      <!-- SETTINGS PAGE -->
+      <div class="page" id="page-settings">
+        <div class="table-card" style="max-width:600px;">
+          <div class="table-header"><div class="table-title">Restaurant Settings</div></div>
+          <div style="padding:1.5rem;">
+            <div class="form-field">
+              <label>Restaurant Name</label>
+              <input type="text" value="Sky Dine Sylhet">
+            </div>
+            <div class="form-field">
+              <label>Phone Number</label>
+              <input type="tel" value="+880 1XXX-XXXXXX">
+            </div>
+            <div class="form-field">
+              <label>Address</label>
+              <textarea rows="2">Sky Dine Restaurant, Sylhet, Bangladesh</textarea>
+            </div>
+            <div class="form-grid-2">
+              <div class="form-field">
+                <label>Opening Time</label>
+                <input type="time" value="11:00">
+              </div>
+              <div class="form-field">
+                <label>Closing Time</label>
+                <input type="time" value="23:00">
+              </div>
+            </div>
+            <div class="form-field">
+              <label>Facebook Page</label>
+              <input type="url" value="https://www.facebook.com/skydinesylhet">
+            </div>
+            <div class="form-field">
+              <label>API Base URL</label>
+              <input type="url" id="apiUrlSetting" value="http://localhost:5000" onchange="saveApiUrl()">
+            </div>
+            <button class="btn btn-gold" onclick="showToast('Settings saved!', 'success')">Save Settings</button>
           </div>
         </div>
       </div>
+
     </div>
+  </main>
+</div>
+
+<!-- ADD MENU MODAL -->
+<div class="modal-overlay" id="menuModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 id="menuModalTitle">Add Menu Item</h3>
+      <button class="modal-close" onclick="closeMenuModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="menuItemId">
+      <div class="form-grid-2">
+        <div class="form-field">
+          <label>Item Name</label>
+          <input type="text" id="menuName" placeholder="Chicken Tikka">
+        </div>
+        <div class="form-field">
+          <label>Emoji</label>
+          <input type="text" id="menuEmoji" placeholder="🍗" maxlength="4">
+        </div>
+      </div>
+      <div class="form-field">
+        <label>Description</label>
+        <textarea id="menuDesc" rows="2" placeholder="Describe this dish..."></textarea>
+      </div>
+      <div class="form-grid-2">
+        <div class="form-field">
+          <label>Price (৳)</label>
+          <input type="number" id="menuPrice" placeholder="280">
+        </div>
+        <div class="form-field">
+          <label>Category</label>
+          <select id="menuCategory">
+            <option value="starters">Starters</option>
+            <option value="mains">Main Course</option>
+            <option value="biryani">Biryani</option>
+            <option value="grills">Grills & BBQ</option>
+            <option value="desserts">Desserts</option>
+            <option value="drinks">Drinks</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-grid-2">
+        <div class="form-field">
+          <label>Badge</label>
+          <select id="menuBadge">
+            <option value="">None</option>
+            <option value="new">New</option>
+            <option value="hot">Hot</option>
+            <option value="veg">Veg</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label>Tags (comma separated)</label>
+          <input type="text" id="menuTags" placeholder="Spicy, Signature">
+        </div>
+      </div>
+      <div style="display:flex;gap:2rem;margin-top:0.5rem;">
+        <label style="display:flex;align-items:center;gap:0.6rem;font-size:0.85rem;cursor:pointer;">
+          <label class="toggle"><input type="checkbox" id="menuAvailable" checked><span class="toggle-slider"></span></label>
+          Available
+        </label>
+        <label style="display:flex;align-items:center;gap:0.6rem;font-size:0.85rem;cursor:pointer;">
+          <label class="toggle"><input type="checkbox" id="menuFeatured"><span class="toggle-slider"></span></label>
+          Featured
+        </label>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-outline" onclick="closeMenuModal()">Cancel</button>
+      <button class="btn btn-gold" onclick="saveMenuItem()">Save Item</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADD USER MODAL -->
+<div class="modal-overlay" id="userModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>Add Staff Member</h3>
+      <button class="modal-close" onclick="closeUserModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-field">
+        <label>Full Name</label>
+        <input type="text" id="userName" placeholder="Staff Name">
+      </div>
+      <div class="form-field">
+        <label>Email Address</label>
+        <input type="email" id="userEmail" placeholder="staff@skydine.com">
+      </div>
+      <div class="form-field">
+        <label>Password</label>
+        <input type="password" id="userPassword" placeholder="Minimum 8 characters">
+      </div>
+      <div class="form-field">
+        <label>Role</label>
+        <select id="userRole">
+          <option value="staff">Staff</option>
+          <option value="admin">Admin</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-outline" onclick="closeUserModal()">Cancel</button>
+      <button class="btn btn-gold" onclick="addUser()">Add Staff</button>
+    </div>
+  </div>
+</div>
+
+<!-- ORDER STATUS MODAL -->
+<div class="modal-overlay" id="orderModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 id="orderModalTitle">Update Order</h3>
+      <button class="modal-close" onclick="closeOrderModal()">✕</button>
+    </div>
+    <div class="modal-body" id="orderModalBody"></div>
+    <div class="modal-foot">
+      <button class="btn btn-outline" onclick="closeOrderModal()">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ══════════════════════════════════════════════════
+//  SKY DINE ADMIN - FRONTEND SCRIPT
+// ══════════════════════════════════════════════════
+
+let API = localStorage.getItem('skydineApiUrl') || 'http://localhost:5000';
+let token = localStorage.getItem('skyDineToken');
+let currentUser = JSON.parse(localStorage.getItem('skyDineUser') || 'null');
+let allOrders = [], allMenuItems = [], allReservations = [], allReviews = [];
+
+// ── INIT ─────────────────────────────────────────
+function init() {
+  const savedUrl = localStorage.getItem('skydineApiUrl');
+  if (savedUrl) document.getElementById('apiUrlSetting').value = savedUrl;
+
+  if (token && currentUser) {
+    showDashboard();
+  }
+  checkMobile();
+}
+
+function saveApiUrl() {
+  API = document.getElementById('apiUrlSetting').value.trim();
+  localStorage.setItem('skydineApiUrl', API);
+  showToast('API URL saved', 'success');
+}
+
+function checkMobile() {
+  if (window.innerWidth <= 768) {
+    document.getElementById('menuBtn').style.display = 'block';
+  }
+}
+
+// ── AUTH ─────────────────────────────────────────
+async function handleLogin() {
+  const email = document.getElementById('loginEmail').value;
+  const password = document.getElementById('loginPassword').value;
+  if (!email || !password) { showToast('Please fill all fields', 'error'); return; }
+
+  try {
+    const res = await fetch(`${API}/api/auth/login`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, password })
+    });
+    const data = await res.json();
+    if (data.success) {
+      token = data.token;
+      currentUser = data.user;
+      localStorage.setItem('skyDineToken', token);
+      localStorage.setItem('skyDineUser', JSON.stringify(currentUser));
+      showDashboard();
+    } else {
+      showToast(data.message || 'Login failed', 'error');
+    }
+  } catch (err) {
+    // Demo mode if API not available
+    if (email === 'admin@skydinesylhet.com' && password === 'Admin@123') {
+      token = 'demo-token';
+      currentUser = { name: 'Sky Dine Admin', email, role: 'admin' };
+      localStorage.setItem('skyDineToken', token);
+      localStorage.setItem('skyDineUser', JSON.stringify(currentUser));
+      showDashboard();
+      showToast('Demo mode - API offline', 'error');
+    } else {
+      showToast('Cannot connect to server', 'error');
+    }
+  }
+}
+
+function showDashboard() {
+  document.getElementById('loginScreen').style.display = 'none';
+  document.getElementById('dashboardLayout').style.display = 'flex';
+  document.getElementById('topbarUser').textContent = currentUser?.name || 'Admin';
+  document.getElementById('sidebarUser').textContent = currentUser?.name || 'Admin';
+  loadDashboard();
+  checkApiStatus();
+}
+
+function handleLogout() {
+  localStorage.removeItem('skyDineToken');
+  localStorage.removeItem('skyDineUser');
+  token = null; currentUser = null;
+  document.getElementById('loginScreen').style.display = 'flex';
+  document.getElementById('dashboardLayout').style.display = 'none';
+}
+
+// ── API HELPER ────────────────────────────────────
+async function apiCall(endpoint, method = 'GET', body = null) {
+  const opts = {
+    method,
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': `Bearer ${token}`
+    }
+  };
+  if (body) opts.body = JSON.stringify(body);
+  const res = await fetch(`${API}${endpoint}`, opts);
+  return res.json();
+}
+
+async function checkApiStatus() {
+  try {
+    const data = await fetch(`${API}/api/health`).then(r => r.json());
+    document.getElementById('apiStatus').innerHTML = '● API Online';
+    document.getElementById('apiStatus').style.color = '#22C55E';
+  } catch {
+    document.getElementById('apiStatus').innerHTML = '● API Offline (Demo)';
+    document.getElementById('apiStatus').style.color = '#EF4444';
+  }
+}
+
+// ── NAVIGATION ────────────────────────────────────
+function navigate(page, el) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  if (el) el.classList.add('active');
+  const titles = { dashboard: 'Dashboard', orders: 'Orders', reservations: 'Reservations', menu: 'Menu Management', reviews: 'Customer Reviews', users: 'Staff & Users', settings: 'Settings' };
+  document.getElementById('topbarTitle').textContent = titles[page] || page;
+  if (document.getElementById('sidebar').classList.contains('open')) {
+    document.getElementById('sidebar').classList.remove('open');
+  }
+
+  // Load data for page
+  if (page === 'orders') loadOrders();
+  else if (page === 'reservations') loadReservations();
+  else if (page === 'menu') loadMenu();
+  else if (page === 'reviews') loadReviews();
+  else if (page === 'users') loadUsers();
+}
+
+// ── DASHBOARD ─────────────────────────────────────
+async function loadDashboard() {
+  try {
+    const data = await apiCall('/api/admin/stats');
+    if (!data.success) { loadDemoStats(); return; }
+    const s = data.data;
+    document.getElementById('statTodayRevenue').textContent = '৳' + (s.revenue.today || 0).toLocaleString();
+    document.getElementById('statTotalRevenue').textContent = 'Total: ৳' + (s.revenue.total || 0).toLocaleString();
+    document.getElementById('statTodayOrders').textContent = s.orders.today;
+    document.getElementById('statTotalOrders').textContent = 'Total: ' + s.orders.total;
+    document.getElementById('statTodayRes').textContent = s.reservations.today;
+    document.getElementById('statTotalRes').textContent = 'Total: ' + s.reservations.total;
+    document.getElementById('statPendingOrders').textContent = s.orders.pending;
+    document.getElementById('statPendingRes').textContent = s.reservations.pending + ' pending reservations';
+    document.getElementById('statPendingReviews').textContent = s.reviews.pending;
+
+    if (s.orders.pending > 0) {
+      const b = document.getElementById('pendingOrdersBadge');
+      b.textContent = s.orders.pending; b.style.display = 'inline';
+    }
+    if (s.reservations.pending > 0) {
+      const b = document.getElementById('pendingResBadge');
+      b.textContent = s.reservations.pending; b.style.display = 'inline';
+    }
+
+    renderRecentOrders(s.recentOrders || []);
+  } catch {
+    loadDemoStats();
+  }
+}
+
+function loadDemoStats() {
+  document.getElementById('statTodayRevenue').textContent = '৳12,450';
+  document.getElementById('statTotalRevenue').textContent = 'Total: ৳3,84,200';
+  document.getElementById('statTodayOrders').textContent = '18';
+  document.getElementById('statTotalOrders').textContent = 'Total: 542';
+  document.getElementById('statTodayRes').textContent = '6';
+  document.getElementById('statTotalRes').textContent = 'Total: 218';
+  document.getElementById('statPendingOrders').textContent = '4';
+  document.getElementById('statPendingRes').textContent = '3 pending reservations';
+  document.getElementById('statPendingReviews').textContent = '7';
+}
+
+function renderRecentOrders(orders) {
+  if (!orders.length) return;
+  document.getElementById('recentOrdersTable').innerHTML = orders.map(o => `
+    <tr>
+      <td><code style="font-size:0.78rem;color:var(--gold);">${o.orderNumber}</code></td>
+      <td>${o.customer?.name || 'Guest'}</td>
+      <td>${o.items?.length || 0} items</td>
+      <td style="font-weight:600;">৳${o.total?.toLocaleString()}</td>
+      <td><span class="badge">${o.type}</span></td>
+      <td><span class="badge badge-${o.status}">${o.status}</span></td>
+      <td style="color:var(--muted);font-size:0.78rem;">${new Date(o.createdAt).toLocaleTimeString()}</td>
+    </tr>
   `).join('');
 }
 
-function filterMenu(category, btn) {
-  document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
-  btn.classList.add('active');
-  activeCategory = category;
-  renderMenu(category);
+// ── ORDERS ────────────────────────────────────────
+async function loadOrders() {
+  try {
+    const data = await apiCall('/api/orders');
+    allOrders = data.success ? data.data : getDemoOrders();
+  } catch { allOrders = getDemoOrders(); }
+  renderOrders(allOrders);
 }
 
-// RENDER REVIEWS
-function renderReviews() {
-  document.getElementById('reviewsGrid').innerHTML = reviews.map(r => `
-    <div class="review-card animate-on-scroll">
-      <div class="stars">${'★'.repeat(r.rating)}</div>
-      <p class="review-text">${r.text}</p>
-      <div class="reviewer">
-        <div class="reviewer-avatar">${r.name.split(' ').map(n=>n[0]).join('')}</div>
-        <div>
-          <div class="reviewer-name">${r.name}</div>
-          <div class="reviewer-date">${r.date}</div>
+function getDemoOrders() {
+  return [
+    { _id: '1', orderNumber: 'SD12345678', customer: { name: 'Arif Ahmed', phone: '01711234567' }, items: [{ name: 'Kacchi Biryani', quantity: 2 }, { name: 'Borhani', quantity: 2 }], total: 920, type: 'delivery', status: 'preparing', paymentMethod: 'bkash', paymentStatus: 'paid', createdAt: new Date() },
+    { _id: '2', orderNumber: 'SD12345679', customer: { name: 'Sadia Islam', phone: '01812345678' }, items: [{ name: 'Mixed Grill Platter', quantity: 1 }], total: 650, type: 'dine-in', status: 'confirmed', paymentMethod: 'cash', paymentStatus: 'pending', createdAt: new Date(Date.now() - 1800000) },
+    { _id: '3', orderNumber: 'SD12345680', customer: { name: 'Rahul Hossain', phone: '01912345678' }, items: [{ name: 'Butter Chicken', quantity: 1 }, { name: 'Naan', quantity: 3 }], total: 420, type: 'takeaway', status: 'ready', paymentMethod: 'nagad', paymentStatus: 'paid', createdAt: new Date(Date.now() - 3600000) },
+    { _id: '4', orderNumber: 'SD12345681', customer: { name: 'Minhaj Khan', phone: '01611234567' }, items: [{ name: 'Hilsa Fish Curry', quantity: 2 }, { name: 'Dal Makhani', quantity: 1 }], total: 1100, type: 'delivery', status: 'delivered', paymentMethod: 'cash', paymentStatus: 'paid', createdAt: new Date(Date.now() - 7200000) },
+    { _id: '5', orderNumber: 'SD12345682', customer: { name: 'Priya Das', phone: '01511234567' }, items: [{ name: 'Mango Mousse', quantity: 3 }], total: 450, type: 'takeaway', status: 'cancelled', paymentMethod: 'cash', paymentStatus: 'failed', createdAt: new Date(Date.now() - 10800000) },
+  ];
+}
+
+function renderOrders(orders) {
+  if (!orders.length) {
+    document.getElementById('ordersTable').innerHTML = '<tr><td colspan="9"><div class="empty-state"><div class="icon">🛒</div><p>No orders found</p></div></td></tr>';
+    return;
+  }
+  document.getElementById('ordersTable').innerHTML = orders.map(o => `
+    <tr>
+      <td><code style="font-size:0.78rem;color:var(--gold);">${o.orderNumber}</code></td>
+      <td>
+        <div style="font-weight:500;">${o.customer?.name || 'Guest'}</div>
+        <div style="font-size:0.75rem;color:var(--muted);">${o.customer?.phone || ''}</div>
+      </td>
+      <td style="font-size:0.82rem;">${o.items?.map(i => `${i.name} ×${i.quantity}`).join(', ')}</td>
+      <td style="font-weight:600;color:var(--gold);">৳${o.total?.toLocaleString()}</td>
+      <td><span class="badge">${o.type}</span></td>
+      <td>
+        <div><span class="badge badge-${o.paymentMethod}">${o.paymentMethod}</span></div>
+        <span class="badge badge-${o.paymentStatus}" style="margin-top:3px;">${o.paymentStatus}</span>
+      </td>
+      <td><span class="badge badge-${o.status}">${o.status}</span></td>
+      <td style="color:var(--muted);font-size:0.78rem;">${new Date(o.createdAt).toLocaleDateString()}<br>${new Date(o.createdAt).toLocaleTimeString()}</td>
+      <td>
+        <button class="btn btn-outline btn-sm" onclick="openOrderModal('${o._id}')">Manage</button>
+      </td>
+    </tr>
+  `).join('');
+}
+
+function filterOrdersUI() {
+  const search = document.getElementById('orderSearch').value.toLowerCase();
+  const status = document.getElementById('orderStatusFilter').value;
+  const type = document.getElementById('orderTypeFilter').value;
+  const filtered = allOrders.filter(o =>
+    (!search || o.orderNumber?.toLowerCase().includes(search) || o.customer?.name?.toLowerCase().includes(search)) &&
+    (!status || o.status === status) &&
+    (!type || o.type === type)
+  );
+  renderOrders(filtered);
+}
+
+async function openOrderModal(id) {
+  const order = allOrders.find(o => o._id === id);
+  if (!order) return;
+  document.getElementById('orderModalTitle').textContent = 'Order ' + order.orderNumber;
+  const statuses = ['new', 'confirmed', 'preparing', 'ready', 'delivered', 'cancelled'];
+  document.getElementById('orderModalBody').innerHTML = `
+    <div style="margin-bottom:1.5rem;">
+      <div style="font-size:0.8rem;color:var(--muted);margin-bottom:0.5rem;">Customer</div>
+      <div style="font-weight:500;">${order.customer?.name || 'Guest'}</div>
+      <div style="font-size:0.85rem;color:var(--muted2);">${order.customer?.phone}</div>
+    </div>
+    <div style="margin-bottom:1.5rem;">
+      <div style="font-size:0.8rem;color:var(--muted);margin-bottom:0.8rem;">Update Status</div>
+      <div class="order-status-flow">
+        ${statuses.map(s => `
+          <div class="status-step ${order.status === s ? 'current' : ''}" onclick="updateOrderStatus('${id}', '${s}', this)">
+            ${s}
+          </div>
+        `).join('')}
+      </div>
+    </div>
+    <div style="background:var(--dark3);border-radius:8px;padding:1rem;">
+      <div style="font-size:0.8rem;color:var(--muted);margin-bottom:0.8rem;">Order Items</div>
+      ${order.items?.map(i => `
+        <div style="display:flex;justify-content:space-between;padding:0.4rem 0;font-size:0.85rem;border-bottom:1px solid var(--border);">
+          <span>${i.name} × ${i.quantity}</span>
+          <span style="color:var(--gold);">৳${(i.price || 0) * i.quantity}</span>
+        </div>
+      `).join('') || ''}
+      <div style="display:flex;justify-content:space-between;margin-top:0.8rem;font-weight:600;">
+        <span>Total</span><span style="color:var(--gold);">৳${order.total?.toLocaleString()}</span>
+      </div>
+    </div>
+  `;
+  document.getElementById('orderModal').classList.add('active');
+}
+
+async function updateOrderStatus(id, status, el) {
+  try {
+    const data = await apiCall(`/api/orders/${id}/status`, 'PATCH', { status });
+    if (data.success) {
+      const order = allOrders.find(o => o._id === id);
+      if (order) order.status = status;
+      el.closest('.order-status-flow').querySelectorAll('.status-step').forEach(s => s.classList.remove('current'));
+      el.classList.add('current');
+      renderOrders(allOrders);
+      showToast('Order status updated!', 'success');
+    }
+  } catch {
+    // Demo
+    const order = allOrders.find(o => o._id === id);
+    if (order) { order.status = status; renderOrders(allOrders); }
+    el.closest('.order-status-flow').querySelectorAll('.status-step').forEach(s => s.classList.remove('current'));
+    el.classList.add('current');
+    showToast('Status updated (demo)', 'success');
+  }
+}
+
+function closeOrderModal() { document.getElementById('orderModal').classList.remove('active'); }
+
+// ── RESERVATIONS ──────────────────────────────────
+async function loadReservations() {
+  try {
+    const status = document.getElementById('resStatusFilter').value;
+    const date = document.getElementById('resDateFilter').value;
+    let url = '/api/reservations?';
+    if (status) url += 'status=' + status + '&';
+    if (date) url += 'date=' + date;
+    const data = await apiCall(url);
+    allReservations = data.success ? data.data : getDemoReservations();
+  } catch { allReservations = getDemoReservations(); }
+  renderReservations(allReservations);
+}
+
+function getDemoReservations() {
+  return [
+    { _id: '1', firstName: 'Arif', lastName: 'Ahmed', phone: '01711234567', date: new Date(), time: '19:00', guests: 4, specialRequests: 'Anniversary dinner, need cake', status: 'pending' },
+    { _id: '2', firstName: 'Sadia', lastName: 'Islam', phone: '01812345678', date: new Date(), time: '13:00', guests: 2, specialRequests: '', status: 'confirmed' },
+    { _id: '3', firstName: 'Rahul', lastName: 'Hossain', phone: '01912345678', date: new Date(Date.now() + 86400000), time: '20:30', guests: 6, specialRequests: 'Birthday celebration', status: 'pending' },
+  ];
+}
+
+function renderReservations(reservations) {
+  if (!reservations.length) {
+    document.getElementById('reservationsTable').innerHTML = '<tr><td colspan="7"><div class="empty-state"><div class="icon">📅</div><p>No reservations found</p></div></td></tr>';
+    return;
+  }
+  document.getElementById('reservationsTable').innerHTML = reservations.map(r => `
+    <tr>
+      <td>
+        <div style="font-weight:500;">${r.firstName} ${r.lastName}</div>
+      </td>
+      <td><a href="tel:${r.phone}" style="color:var(--gold);text-decoration:none;">${r.phone}</a></td>
+      <td>
+        <div>${new Date(r.date).toLocaleDateString()}</div>
+        <div style="color:var(--muted);font-size:0.78rem;">${r.time}</div>
+      </td>
+      <td>${r.guests} guests</td>
+      <td style="font-size:0.82rem;color:var(--muted2);">${r.specialRequests || '—'}</td>
+      <td><span class="badge badge-${r.status}">${r.status}</span></td>
+      <td>
+        <div style="display:flex;gap:0.4rem;">
+          <button class="btn btn-success btn-sm" onclick="updateResStatus('${r._id}', 'confirmed')">✓</button>
+          <button class="btn btn-danger btn-sm" onclick="updateResStatus('${r._id}', 'cancelled')">✕</button>
+        </div>
+      </td>
+    </tr>
+  `).join('');
+}
+
+async function updateResStatus(id, status) {
+  try {
+    const data = await apiCall(`/api/reservations/${id}/status`, 'PATCH', { status });
+    if (data.success) { loadReservations(); showToast('Reservation ' + status, 'success'); }
+  } catch {
+    const r = allReservations.find(r => r._id === id);
+    if (r) { r.status = status; renderReservations(allReservations); }
+    showToast('Reservation ' + status + ' (demo)', 'success');
+  }
+}
+
+// ── MENU ──────────────────────────────────────────
+async function loadMenu() {
+  try {
+    const cat = document.getElementById('menuCatFilter').value;
+    let url = '/api/menu' + (cat ? '?category=' + cat : '');
+    const data = await apiCall(url);
+    allMenuItems = data.success ? data.data : getDemoMenuItems();
+  } catch { allMenuItems = getDemoMenuItems(); }
+  renderMenuAdmin(allMenuItems);
+}
+
+function getDemoMenuItems() {
+  return [
+    { _id: '1', name: 'Kacchi Biryani', emoji: '🍛', category: 'biryani', price: 380, badge: 'hot', isAvailable: true, isFeatured: true, desc: 'Authentic Bangladeshi kacchi' },
+    { _id: '2', name: 'Butter Chicken', emoji: '🍗', category: 'mains', price: 320, badge: 'new', isAvailable: true, isFeatured: false, desc: 'Rich creamy curry' },
+    { _id: '3', name: 'Mixed Grill Platter', emoji: '🍖', category: 'grills', price: 650, badge: 'hot', isAvailable: true, isFeatured: true, desc: 'Premium grill platter' },
+    { _id: '4', name: 'Mango Lassi', emoji: '🥛', category: 'drinks', price: 120, badge: 'new', isAvailable: true, isFeatured: false, desc: 'Fresh mango yoghurt drink' },
+    { _id: '5', name: 'Chicken Tikka', emoji: '🍗', category: 'starters', price: 280, badge: 'hot', isAvailable: true, isFeatured: false, desc: 'Clay oven grilled chicken' },
+    { _id: '6', name: 'Ras Malai', emoji: '🍨', category: 'desserts', price: 140, badge: null, isAvailable: true, isFeatured: false, desc: 'Chilled cottage cheese dessert' },
+  ];
+}
+
+function filterMenuUI() { loadMenu(); }
+
+function renderMenuAdmin(items) {
+  if (!items.length) {
+    document.getElementById('menuGrid').innerHTML = '<div class="empty-state"><div class="icon">🍽️</div><p>No menu items found</p></div>';
+    return;
+  }
+  document.getElementById('menuGrid').innerHTML = items.map(item => `
+    <div class="menu-card">
+      <div class="menu-card-emoji">${item.emoji || '🍽️'}</div>
+      <div class="menu-card-info">
+        <div class="menu-card-name">${item.name}</div>
+        <div class="menu-card-cat">${item.category} ${item.badge ? `· <span class="badge badge-${item.badge}">${item.badge}</span>` : ''}</div>
+        <div class="menu-card-price">৳${item.price}</div>
+        <div class="menu-card-actions">
+          <button class="btn btn-outline btn-sm" onclick="editMenuItem('${item._id}')">Edit</button>
+          <button class="btn btn-danger btn-sm" onclick="deleteMenuItem('${item._id}')">Delete</button>
+          <label class="toggle" style="margin-left:auto;" title="${item.isAvailable ? 'Available' : 'Unavailable'}">
+            <input type="checkbox" ${item.isAvailable ? 'checked' : ''} onchange="toggleMenuAvail('${item._id}', this.checked)">
+            <span class="toggle-slider"></span>
+          </label>
         </div>
       </div>
     </div>
   `).join('');
-  observeAnimations();
 }
 
-// CART
-function addToCart(e, id) {
-  e.stopPropagation();
-  const item = menuItems.find(i => i.id === id);
-  const existing = cart.find(c => c.id === id);
-  if (existing) existing.qty++;
-  else cart.push({ ...item, qty: 1 });
-  updateCartUI();
-  showNotification(`✓ ${item.name} added to cart`);
+function openAddMenu() {
+  document.getElementById('menuItemId').value = '';
+  document.getElementById('menuModalTitle').textContent = 'Add Menu Item';
+  document.getElementById('menuName').value = '';
+  document.getElementById('menuEmoji').value = '';
+  document.getElementById('menuDesc').value = '';
+  document.getElementById('menuPrice').value = '';
+  document.getElementById('menuCategory').value = 'starters';
+  document.getElementById('menuBadge').value = '';
+  document.getElementById('menuTags').value = '';
+  document.getElementById('menuAvailable').checked = true;
+  document.getElementById('menuFeatured').checked = false;
+  document.getElementById('menuModal').classList.add('active');
 }
 
-function updateCartUI() {
-  const count = cart.reduce((a, c) => a + c.qty, 0);
-  const btn = document.getElementById('cartCount');
-  btn.textContent = count;
-  btn.style.display = count > 0 ? 'flex' : 'none';
+function editMenuItem(id) {
+  const item = allMenuItems.find(i => i._id === id);
+  if (!item) return;
+  document.getElementById('menuItemId').value = id;
+  document.getElementById('menuModalTitle').textContent = 'Edit Menu Item';
+  document.getElementById('menuName').value = item.name;
+  document.getElementById('menuEmoji').value = item.emoji;
+  document.getElementById('menuDesc').value = item.description || item.desc || '';
+  document.getElementById('menuPrice').value = item.price;
+  document.getElementById('menuCategory').value = item.category;
+  document.getElementById('menuBadge').value = item.badge || '';
+  document.getElementById('menuTags').value = (item.tags || []).join(', ');
+  document.getElementById('menuAvailable').checked = item.isAvailable;
+  document.getElementById('menuFeatured').checked = item.isFeatured;
+  document.getElementById('menuModal').classList.add('active');
 }
 
-function openCart() {
-  if (cart.length === 0) { showNotification('Your cart is empty!'); return; }
-  const total = cart.reduce((a, c) => a + c.price * c.qty, 0);
-  const body = `
-    <h3 style="font-family: var(--font-display); font-size: 1.3rem; margin-bottom: 1.5rem; color: var(--cream);">Your Order</h3>
-    ${cart.map(c => `
-      <div style="display:flex;justify-content:space-between;padding:0.8rem 0;border-bottom:1px solid rgba(200,150,12,0.1);font-size:0.9rem;">
-        <span style="color:var(--cream);">${c.emoji} ${c.name} × ${c.qty}</span>
-        <span style="color:var(--gold);font-weight:600;">৳${c.price * c.qty}</span>
-      </div>
-    `).join('')}
-    <div style="display:flex;justify-content:space-between;padding:1.5rem 0 0;font-size:1.1rem;font-weight:600;color:var(--cream);">
-      <span>Total</span>
-      <span style="color:var(--gold);">৳${total}</span>
-    </div>
-    <button class="btn-primary" style="width:100%;margin-top:1.5rem;" onclick="placeOrder()">Place Order via WhatsApp</button>
-    <button class="btn-outline" style="width:100%;margin-top:0.8rem;" onclick="closeModal()">Continue Shopping</button>
-  `;
-  document.getElementById('modalImg').innerHTML = '🛒';
-  document.getElementById('modalBody').innerHTML = body;
-  document.getElementById('modalOverlay').classList.add('active');
-}
+async function saveMenuItem() {
+  const id = document.getElementById('menuItemId').value;
+  const payload = {
+    name: document.getElementById('menuName').value,
+    emoji: document.getElementById('menuEmoji').value,
+    description: document.getElementById('menuDesc').value,
+    price: Number(document.getElementById('menuPrice').value),
+    category: document.getElementById('menuCategory').value,
+    badge: document.getElementById('menuBadge').value || null,
+    tags: document.getElementById('menuTags').value.split(',').map(t => t.trim()).filter(Boolean),
+    isAvailable: document.getElementById('menuAvailable').checked,
+    isFeatured: document.getElementById('menuFeatured').checked,
+  };
+  if (!payload.name || !payload.price) { showToast('Name and price are required', 'error'); return; }
 
-function placeOrder() {
-  const msg = encodeURIComponent('Hello! I would like to order from Sky Dine:\n\n' +
-    cart.map(c => `${c.name} × ${c.qty} = ৳${c.price * c.qty}`).join('\n') +
-    `\n\nTotal: ৳${cart.reduce((a, c) => a + c.price * c.qty, 0)}`);
-  window.open(`https://wa.me/8801XXXXXXXXX?text=${msg}`, '_blank');
-}
-
-// MODAL
-function openModal(id) {
-  const item = menuItems.find(i => i.id === id);
-  document.getElementById('modalImg').innerHTML = item.emoji;
-  document.getElementById('modalBody').innerHTML = `
-    <h2 style="font-family:var(--font-display);font-size:2rem;margin-bottom:0.5rem;color:var(--cream);">${item.name}</h2>
-    ${item.badge ? `<span class="badge badge-${item.badge}" style="margin-bottom:1rem;display:inline-block;">${item.badge}</span>` : ''}
-    <div class="divider"></div>
-    <p style="color:var(--text-muted);line-height:1.8;margin:1.5rem 0;font-weight:300;">${item.desc}</p>
-    <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:1.5rem;">
-      ${item.tags.map(t => `<span style="border:1px solid rgba(200,150,12,0.3);padding:0.3rem 0.8rem;font-size:0.75rem;color:var(--gold);letter-spacing:1px;">${t}</span>`).join('')}
-    </div>
-    <div style="font-size:1.8rem;font-weight:600;color:var(--gold);margin-bottom:1.5rem;">৳${item.price}</div>
-    <button class="btn-primary" onclick="addToCart(event,${item.id})" style="width:100%;">Add to Cart</button>
-  `;
-  document.getElementById('modalOverlay').classList.add('active');
-}
-
-function closeModal(e) {
-  if (!e || e.target === document.getElementById('modalOverlay')) {
-    document.getElementById('modalOverlay').classList.remove('active');
+  try {
+    const url = id ? `/api/menu/${id}` : '/api/menu';
+    const method = id ? 'PUT' : 'POST';
+    const data = await apiCall(url, method, payload);
+    if (data.success) {
+      showToast(id ? 'Item updated!' : 'Item added!', 'success');
+      closeMenuModal(); loadMenu();
+    }
+  } catch {
+    // Demo
+    if (id) {
+      const i = allMenuItems.findIndex(m => m._id === id);
+      if (i !== -1) allMenuItems[i] = { ...allMenuItems[i], ...payload };
+    } else {
+      allMenuItems.unshift({ _id: Date.now().toString(), ...payload });
+    }
+    renderMenuAdmin(allMenuItems);
+    showToast(id ? 'Item updated (demo)' : 'Item added (demo)', 'success');
+    closeMenuModal();
   }
 }
 
-// NOTIFICATION
-function showNotification(msg) {
-  const el = document.getElementById('notification');
-  el.textContent = msg;
-  el.classList.add('show');
-  setTimeout(() => el.classList.remove('show'), 3000);
+async function deleteMenuItem(id) {
+  if (!confirm('Delete this menu item?')) return;
+  try {
+    const data = await apiCall(`/api/menu/${id}`, 'DELETE');
+    if (data.success) { loadMenu(); showToast('Item deleted', 'success'); }
+  } catch {
+    allMenuItems = allMenuItems.filter(i => i._id !== id);
+    renderMenuAdmin(allMenuItems);
+    showToast('Item deleted (demo)', 'success');
+  }
 }
 
-// RESERVATION
-function submitReservation(e) {
-  e.preventDefault();
-  showNotification('✓ Reservation confirmed! We\'ll call you shortly.');
-  e.target.reset();
+async function toggleMenuAvail(id, isAvailable) {
+  try {
+    await apiCall(`/api/menu/${id}`, 'PUT', { isAvailable });
+    showToast(isAvailable ? 'Item enabled' : 'Item disabled', 'success');
+  } catch {
+    showToast((isAvailable ? 'Enabled' : 'Disabled') + ' (demo)', 'success');
+  }
 }
 
-// MENU TOGGLE
-function toggleMenu() {
-  document.getElementById('navLinks').classList.toggle('open');
+function closeMenuModal() { document.getElementById('menuModal').classList.remove('active'); }
+
+// ── REVIEWS ───────────────────────────────────────
+async function loadReviews() {
+  try {
+    const filter = document.getElementById('reviewFilter').value;
+    const url = filter === 'pending' ? '/api/admin/reviews' : '/api/admin/reviews';
+    const data = await apiCall(url);
+    allReviews = data.success ? data.data : getDemoReviews();
+    if (filter === 'pending') allReviews = allReviews.filter(r => !r.isApproved);
+    else if (filter === 'approved') allReviews = allReviews.filter(r => r.isApproved);
+  } catch { allReviews = getDemoReviews(); }
+  renderReviews(allReviews);
 }
 
-// SCROLL ANIMATIONS
-function observeAnimations() {
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (e.isIntersecting) e.target.classList.add('visible');
-    });
-  }, { threshold: 0.1 });
-  document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
+function getDemoReviews() {
+  return [
+    { _id: '1', name: 'Arif Ahmed', rating: 5, text: 'Amazing kacchi biryani! Best in Sylhet.', isApproved: false, createdAt: new Date() },
+    { _id: '2', name: 'Sadia Islam', rating: 5, text: 'Excellent food and ambiance. Will visit again!', isApproved: true, createdAt: new Date(Date.now() - 86400000) },
+    { _id: '3', name: 'Rahul Hossain', rating: 4, text: 'Good food but slightly slow service during peak hours.', isApproved: false, createdAt: new Date(Date.now() - 172800000) },
+  ];
 }
+
+function renderReviews(reviews) {
+  if (!reviews.length) {
+    document.getElementById('reviewsTable').innerHTML = '<tr><td colspan="6"><div class="empty-state"><div class="icon">⭐</div><p>No reviews found</p></div></td></tr>';
+    return;
+  }
+  document.getElementById('reviewsTable').innerHTML = reviews.map(r => `
+    <tr>
+      <td><div style="font-weight:500;">${r.name}</div><div style="font-size:0.75rem;color:var(--muted);">${r.email || ''}</div></td>
+      <td><span style="color:var(--gold);">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</span></td>
+      <td style="font-size:0.85rem;color:var(--muted2);max-width:250px;">${r.text}</td>
+      <td style="color:var(--muted);font-size:0.78rem;">${new Date(r.createdAt).toLocaleDateString()}</td>
+      <td><span class="badge ${r.isApproved ? 'badge-approved' : 'badge-pending'}">${r.isApproved ? 'Approved' : 'Pending'}</span></td>
+      <td>
+        <div style="display:flex;gap:0.4rem;">
+          ${!r.isApproved ? `<button class="btn btn-success btn-sm" onclick="approveReview('${r._id}', true)">Approve</button>` : ''}
+          ${r.isApproved ? `<button class="btn btn-danger btn-sm" onclick="approveReview('${r._id}', false)">Reject</button>` : ''}
+        </div>
+      </td>
+    </tr>
+  `).join('');
+}
+
+async function approveReview(id, isApproved) {
+  try {
+    const data = await apiCall(`/api/reviews/${id}/approve`, 'PATCH', { isApproved });
+    if (data.success) { loadReviews(); showToast(isApproved ? 'Review approved!' : 'Review rejected', 'success'); }
+  } catch {
+    const r = allReviews.find(r => r._id === id);
+    if (r) { r.isApproved = isApproved; renderReviews(allReviews); }
+    showToast((isApproved ? 'Approved' : 'Rejected') + ' (demo)', 'success');
+  }
+}
+
+// ── USERS ─────────────────────────────────────────
+async function loadUsers() {
+  try {
+    const data = await apiCall('/api/admin/users');
+    renderUsers(data.success ? data.data : getDemoUsers());
+  } catch { renderUsers(getDemoUsers()); }
+}
+
+function getDemoUsers() {
+  return [
+    { _id: '1', name: 'Sky Dine Admin', email: 'admin@skydinesylhet.com', role: 'admin', isActive: true, createdAt: new Date('2024-01-01') },
+    { _id: '2', name: 'Karim Manager', email: 'karim@skydinesylhet.com', role: 'staff', isActive: true, createdAt: new Date('2024-06-01') },
+  ];
+}
+
+function renderUsers(users) {
+  document.getElementById('usersTable').innerHTML = users.map(u => `
+    <tr>
+      <td style="font-weight:500;">${u.name}</td>
+      <td style="color:var(--muted2);">${u.email}</td>
+      <td><span class="badge ${u.role === 'admin' ? 'badge-confirmed' : 'badge-preparing'}">${u.role}</span></td>
+      <td><span class="badge ${u.isActive ? 'badge-approved' : 'badge-cancelled'}">${u.isActive ? 'Active' : 'Disabled'}</span></td>
+      <td style="color:var(--muted);font-size:0.78rem;">${new Date(u.createdAt).toLocaleDateString()}</td>
+    </tr>
+  `).join('');
+}
+
+function openAddUser() { document.getElementById('userModal').classList.add('active'); }
+function closeUserModal() { document.getElementById('userModal').classList.remove('active'); }
+
+async function addUser() {
+  const payload = {
+    name: document.getElementById('userName').value,
+    email: document.getElementById('userEmail').value,
+    password: document.getElementById('userPassword').value,
+    role: document.getElementById('userRole').value,
+  };
+  if (!payload.name || !payload.email || !payload.password) { showToast('All fields required', 'error'); return; }
+  try {
+    const data = await apiCall('/api/admin/users', 'POST', payload);
+    if (data.success) { closeUserModal(); loadUsers(); showToast('Staff added!', 'success'); }
+  } catch {
+    closeUserModal(); showToast('Staff added (demo)', 'success');
+  }
+}
+
+// ── TOAST ─────────────────────────────────────────
+function showToast(msg, type = 'success') {
+  const t = document.getElementById('toast');
+  const icon = type === 'success' ? '✓' : '✕';
+  const color = type === 'success' ? 'var(--success)' : 'var(--danger)';
+  t.innerHTML = `<span style="color:${color};font-weight:600;">${icon}</span> ${msg}`;
+  t.className = `toast show ${type}`;
+  setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+// ENTER KEY LOGIN
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && document.getElementById('loginScreen').style.display !== 'none') {
+    handleLogin();
+  }
+});
+
+// CLOSE MODALS ON OVERLAY CLICK
+['menuModal', 'userModal', 'orderModal'].forEach(id => {
+  document.getElementById(id).addEventListener('click', function(e) {
+    if (e.target === this) this.classList.remove('active');
+  });
+});
 
 // INIT
-window.onload = () => {
-  setTimeout(() => {
-    document.getElementById('loader').classList.add('hide');
-    setTimeout(() => document.getElementById('loader').remove(), 500);
-  }, 1500);
-  renderMenu();
-  renderReviews();
-  observeAnimations();
-};
+init();
 </script>
 </body>
 </html>
